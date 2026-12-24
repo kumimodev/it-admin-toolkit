@@ -14,6 +14,15 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 
 ![A one-page list of 8 things to do before a made-up leaver called Sam goes](docs/leaver-check.png)
 
+<details>
+<summary><b>See what the other two give you</b></summary>
+
+![A made-up PC with 7 things to look at, starting with a restart and a setting that won't work on Windows Pro](docs/intune-fault-finder.png)
+
+![4 made-up AI apps that can reach company data, widest reach first](docs/ai-app-access.png)
+
+</details>
+
 ## Try one in a minute
 
 The demos use a made-up company. No sign-in, and nothing leaves your PC. [Download the zip](https://github.com/kumimodev/it-admin-toolkit/archive/refs/heads/main.zip), unzip it, open PowerShell in that folder and run:
