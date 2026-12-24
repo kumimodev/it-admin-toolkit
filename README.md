@@ -86,7 +86,7 @@ On a real check, the screen shows counts and what to do. The names of people, ap
 
 This is a first version, so please read this bit.
 
-- **Tested:** all three with made-up data, by 129 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All three demos run on GitHub's Windows machines in both versions. The first two demos also ran on my own Windows laptop.
+- **Tested:** all three with made-up data, by 129 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All three demos run on GitHub's Windows machines in both versions. The first two demos also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
 - **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again.
 
 Try it on a test tenant first, and get an okay before you run it at work. [The full table is here](SOURCES.md#what-has-been-tested), with every Microsoft page the scripts are built on.
