@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AI app access</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. The company and everything here are made up.</p>
+<h1>4 AI apps can reach company data</h1><p class="purpose">Apps that people or admins let into your Microsoft 365, widest reach first. Click a line for what each one can do, and how to switch it off.</p>
+<ol class="steps">
+<li><details><summary><b>1 AI app can reach everyone&#39;s data, with nobody signed in</b> <span>Contract Reader GPT</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Find out who looks after each one and if you still need it.</li>
+<li>To switch one off, open it under Enterprise apps in the Entra admin centre, then Properties, and set &#39;Enabled for users to sign in&#39; to No. Access it already has can last about an hour more.</li>
+<li>If you keep one that reads mail, limit it to the mailboxes it needs. Set that up in Exchange with RBAC for Applications, then take the mail permission away in Entra. While it&#39;s still there, the limit does nothing.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Contract Reader GPT</b>: it can read mail and read files. For the whole company, by itself. An admin let it in. Entra&#39;s audit logs can say who, if it was recent. Publisher checked by Microsoft: Made Up Legal Tools. Looks like AI because its name says GPT.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/graph/auth-limit-mailbox-access" rel="noreferrer">Limit which mailboxes an app can reach</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>1 AI app was let in by an admin for everyone</b> <span>Slide Writer AI</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Check it was a real decision, and that you have a contract with the company behind it.</li>
+<li>If only a few people need it, set &#39;Assignment required&#39; to Yes on the app and add just them.</li>
+<li>To switch one off, open it under Enterprise apps in the Entra admin centre, then Properties, and set &#39;Enabled for users to sign in&#39; to No. Access it already has can last about an hour more.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Slide Writer AI</b>: it can read files and read chats. For anyone who signs in to it, with what that person can open. Publisher checked by Microsoft: Made Up Slides. Looks like AI because its name says AI.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-properties" rel="noreferrer">What the app settings do</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>2 AI apps were let in by 3 people for themselves</b> <span>Inbox Sorting Assistant, Meeting Notes AI</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Ask them what they use it for. Offer an approved one if you have it.</li>
+<li>The Entra admin centre can&#39;t take back what people said yes to one by one, but switching the app off stops it.</li>
+<li>To switch one off, open it under Enterprise apps in the Entra admin centre, then Properties, and set &#39;Enabled for users to sign in&#39; to No. Access it already has can last about an hour more.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Inbox Sorting Assistant</b>: it can read and change mail and send mail. Let in by Amara Diallo. Microsoft hasn&#39;t checked who makes it. Looks like AI because its name says Assistant.</li>
+<li><b>Meeting Notes AI</b>: it can read and change files, read meetings and read calendars. Let in by Amara Diallo, Jonas Berg, Mei Tanaka. Microsoft hasn&#39;t checked who makes it. Looks like AI because its name says AI.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions" rel="noreferrer">Review and take back permissions</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>Anyone here can let a new app into their own mail</b> <span>So this list can grow without you knowing.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>In the Entra admin centre, open Enterprise apps, Consent and permissions, User consent settings. Microsoft&#39;s managed choice stops people letting in apps that read mail, chats, calendars or every file they can open.</li>
+<li>Turn on the admin consent request too, so people can still ask you.</li>
+<li>This only counts for new apps. What was already let in stays.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent" rel="noreferrer">Set who can let in apps</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>2 other outside apps can reach the same data, 1 of them everyone&#39;s with nobody signed in</b> <span>They may be AI under another name, so have a quick look.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Look up any name you don&#39;t know. If one is AI, add its name to the list at the top of the script.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Site Backup</b>: it can read and change files. For the whole company, by itself. Publisher checked by Microsoft: Made Up Backups.</li>
+<li><b>Rota Helper</b>: it can read and change calendars. Let in by 1 person. Microsoft hasn&#39;t checked who makes it.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/application-properties" rel="noreferrer">What the app settings do</a> (Microsoft)</p>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>3</b> things look fine</summary><div class="more"><ul>
+<li>1 AI app can only reach the sites or files picked for it.</li>
+<li>1 AI app can&#39;t reach mail, files, chats, meetings, calendars or notes.</li>
+<li>1 AI app switched off already.</li>
+</ul></div></details>
+<details><summary><b>0</b> things couldn't be checked, and 7 more this tool never looks at</summary><div class="more" id="unchecked">
+<h3>Look at these by hand</h3><ul>
+<li>AI used in a web browser, where people paste text in or upload files</li>
+<li>AI used with a private account or an API key</li>
+<li>Add-ins for Outlook, Teams and Office, and apps added to one team or chat, unless they also asked for access here</li>
+<li>Microsoft&#39;s own Copilot, and agents made in Copilot Studio</li>
+<li>Limits set inside Exchange. An app shown with every mailbox may have been held to a few.</li>
+<li>How much each app is really used. Look in the sign-in logs.</li>
+<li>What the AI company does with your data. That is in its contract and privacy terms.</li>
+</ul></div></details>
+<details><summary>What was checked, on 24 December 2026, 14:34</summary><div class="more"><ul>
+<li>11 apps in the tenant, Microsoft&#39;s own included</li>
+<li>9 yeses from people and admins</li>
+</ul></div></details></div>
+<footer>Nothing was changed, this only reads. It names apps and people, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>

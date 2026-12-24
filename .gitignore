@@ -1,0 +1,4 @@
+# Pages these scripts save. They hold names, so keep them out of git.
+leaver-check-20*.html
+ai-app-access-20*.html
+intune-fault-finder-20*.html
