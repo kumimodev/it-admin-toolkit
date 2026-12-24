@@ -1,0 +1,24 @@
+name: An idea for a check
+description: A question you get at work that a short, read-only check could answer.
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public.** Leave out anything from work.
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: For example, "Which shared mailboxes has nobody opened this year?"
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How you answer it today
+  - type: textarea
+    id: pages
+    attributes:
+      label: Microsoft pages that would help
+      description: Links to learn.microsoft.com, if you know any.

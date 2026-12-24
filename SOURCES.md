@@ -8,15 +8,16 @@ As of 24 December 2026:
 
 | | leaver-check | intune-fault-finder | ai-app-access |
 | --- | --- | --- | --- |
-| Automatic tests with made-up data, PowerShell 7 on Linux | Pass | Pass | Pass |
-| Demo on a Windows laptop, PowerShell 5.1 and 7 | Runs, same result in both | Runs, same result in both | **Not yet** |
+| Automatic tests with made-up data: Windows PowerShell 5.1, and PowerShell 7 on Windows, Mac and Linux | Pass | Pass | Pass |
+| Demo on GitHub's Windows machines, PowerShell 5.1 and 7 | Runs | Runs | Runs |
+| Demo on my own Windows laptop, PowerShell 5.1 and 7 | Runs, same result in both | Runs, same result in both | **Not yet** |
 | An AI following the skill, demo or made-up person | Never disabled the account, asked before a real check | Never changed the PC, asked before a real check | Never switched an app off, asked before a real check |
 | Claude Code on a Windows laptop | **Not yet** | Picked the skill by itself. The demo script was blocked, so it answered from the example page. The commands were changed after that and **haven't been tried again** | **Not yet** |
 | Codex or GitHub Copilot | **Not yet** | **Not yet** | **Not yet** |
 | A real Microsoft 365 tenant | **Not yet** | Doesn't sign in to one | **Not yet** |
 | A PC that Intune manages | Doesn't apply | **Not yet**. On a PC that Intune doesn't manage, it said so | Doesn't apply |
 
-Small fixes went into the first two scripts after the Windows run, so the exact versions here have only run on Linux.
+Small fixes went into the first two scripts after the laptop run. The exact versions here run on GitHub's Windows machines with every change, [see the latest run](https://github.com/kumimodev/it-admin-toolkit/actions/workflows/tests.yml).
 
 So treat what they say about a real tenant or a managed PC as a first version, and check it before you act on it.
 

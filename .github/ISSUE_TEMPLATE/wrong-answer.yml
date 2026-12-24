@@ -1,0 +1,39 @@
+name: A check got it wrong
+description: It said something that wasn't true for your tenant or PC, or it crashed.
+labels: [wrong answer]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This is public.** Leave out names, tenant IDs, PC names and anything from work. Made-up names are fine.
+  - type: dropdown
+    id: check
+    attributes:
+      label: Which check?
+      options: [leaver-check, intune-fault-finder, ai-app-access]
+    validations:
+      required: true
+  - type: textarea
+    id: said
+    attributes:
+      label: What it said
+      description: Paste what it printed on screen. That part has no names in it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: true
+    attributes:
+      label: What was really going on
+    validations:
+      required: true
+  - type: dropdown
+    id: powershell
+    attributes:
+      label: Which PowerShell?
+      options: [Windows PowerShell 5.1, PowerShell 7 on Windows, PowerShell 7 on Mac or Linux, Not sure]
+  - type: dropdown
+    id: how
+    attributes:
+      label: How did you run it?
+      options: [By hand, Through Claude Code, Through Codex, Through GitHub Copilot, Something else]
