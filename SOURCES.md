@@ -20,6 +20,16 @@ As of 24 December 2026:
 
 Small fixes went into the first two scripts after the laptop run. The exact versions here run on GitHub's Windows machines with every change, [see the latest run](https://github.com/kumimodev/it-admin-toolkit/actions/workflows/tests.yml).
 
+The three added in version 0.2:
+
+| | app-secrets | unused-accounts | admin-sign-in |
+| --- | --- | --- | --- |
+| Automatic tests with made-up data: Windows PowerShell 5.1, and PowerShell 7 on Windows, Mac and Linux | Pass | Pass | Pass |
+| Demo on GitHub's Windows machines, PowerShell 5.1 and 7 | Runs | Runs | Runs |
+| Claude Code on Linux, asked in plain words with no skill named | Picked the skill by itself, ran the demo, asked before a real check | Picked the skill by itself, ran the demo, asked before a real check | Picked the skill by itself, ran the demo, asked before a real check |
+| A Windows laptop, Codex or GitHub Copilot | **Not yet** | **Not yet** | **Not yet** |
+| A real Microsoft 365 tenant | **Not yet** | **Not yet** | **Not yet** |
+
 So treat what they say about a real tenant or a managed PC as a first version, and check it before you act on it.
 
 ## leaver-check
@@ -82,6 +92,41 @@ If you want to go deeper than a first list, [Get-IntuneManagementExtensionDiagno
 | The hour or so that old access lasts | [Revoke user access](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access) |
 
 Microsoft has no "this is AI" mark for most apps, so spotting them by name, publisher and address is our own guess, and the word list is ours. Others do it by name too: [Adam the Automator has a guide](https://adamtheautomator.com/taming-ai-tool-sprawl-powershell-guide-auditing/), and [Consentra](https://github.com/waljue/consentra) lists every consent, AI or not. No code was taken from either.
+
+## app-secrets
+
+| Part | Page |
+| --- | --- |
+| Every app registration, with its secrets and certificates | [List applications](https://learn.microsoft.com/en-us/graph/api/application-list), [passwordCredential](https://learn.microsoft.com/en-us/graph/api/resources/passwordcredential), [keyCredential](https://learn.microsoft.com/en-us/graph/api/resources/keycredential). Microsoft only hands back the dates, never the secret. |
+| Who owns each app | [List application owners](https://learn.microsoft.com/en-us/graph/api/application-list-owners) |
+| Which enterprise apps use SAML single sign-on | [servicePrincipal](https://learn.microsoft.com/en-us/graph/api/resources/serviceprincipal), the `preferredSingleSignOnMode` field |
+| Renewing a secret or certificate | [Add and manage app credentials](https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials) |
+| Renewing a single sign-on certificate, and its warning emails | [Manage federation certificates](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/tutorial-manage-certificates-for-federated-single-sign-on) |
+| Deleted apps can come back for 30 days | [Delete and recover apps](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/delete-recover-faq) |
+
+## unused-accounts
+
+| Part | Page |
+| --- | --- |
+| Finding inactive accounts, the 90 to 180 day window, and the licence it needs | [Manage inactive accounts](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-manage-inactive-user-accounts) |
+| The last successful sign-in, kept since December 2023 | [signInActivity](https://learn.microsoft.com/en-us/graph/api/resources/signinactivity) |
+| Listing accounts, 500 at a time when sign-in dates are asked for | [List users](https://learn.microsoft.com/en-us/graph/api/user-list) |
+| Licence names | [List subscribedSkus](https://learn.microsoft.com/en-us/graph/api/subscribedsku-list) |
+| Taking licences off | [Remove licences](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/remove-licenses-from-users) |
+| Guests nobody uses | [Clean up unused guests](https://learn.microsoft.com/en-us/entra/identity/users/clean-up-stale-guest-accounts) |
+
+## admin-sign-in
+
+| Part | Page |
+| --- | --- |
+| Who holds each admin role right now | [List directoryRoles](https://learn.microsoft.com/en-us/graph/api/directoryrole-list), [List role members](https://learn.microsoft.com/graph/api/directoryrole-list-members) |
+| What each admin has set up to sign in with, and the licence it needs | [userRegistrationDetails](https://learn.microsoft.com/en-us/graph/api/resources/userregistrationdetails), [Get one person's](https://learn.microsoft.com/en-us/graph/api/userregistrationdetails-get), [Permissions and licences](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-methods-activity) |
+| Which methods count as phishing-resistant | [Authentication strengths](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-strengths) |
+| Phishing-resistant sign-in for admins, and the ready-made policy | [Require phishing-resistant MFA for admins](https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa) |
+| Fewer than five Global Administrators, and cloud-only admin accounts | [Best practice for admin roles](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices) |
+| Two emergency access accounts | [Emergency access accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) |
+
+Microsoft doesn't publish the full list of names the sign-in methods report can give back. So the script sorts them by pattern: anything with passkey, FIDO, Windows Hello, platform credential or certificate in the name counts as phishing-resistant, and the Authenticator app or a code from an app or token counts as an app. The patterns are at the top of the script, so they're easy to check and change.
 
 ## Software they use
 

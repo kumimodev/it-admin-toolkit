@@ -10,9 +10,10 @@
       "source": "./",
       "strict": false,
       "category": "people",
-      "description": "Joiners, leavers and who has access to what",
+      "description": "Joiners, leavers, unused accounts and who has access to what",
       "skills": [
-        "./skills/leaver-check"
+        "./skills/leaver-check",
+        "./skills/unused-accounts"
       ]
     },
     {
@@ -30,9 +31,11 @@
       "source": "./",
       "strict": false,
       "category": "security",
-      "description": "Who and what can get at your company's data",
+      "description": "Who and what can get at your company's data, and what's about to break",
       "skills": [
-        "./skills/ai-app-access"
+        "./skills/ai-app-access",
+        "./skills/admin-sign-in",
+        "./skills/app-secrets"
       ]
     }
   ]

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin sign-in</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. The company and everything here are made up.</p>
+<h1>2 of 5 admins have a phishing-resistant way to sign in</h1><p class="purpose">Worst first. Click a line for who, what they have set up, and what to do.</p>
+<ol class="steps">
+<li><details><summary><b>1 admin has no second sign-in step set up</b> <span>A leaked password is all it takes.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Ask them to add one today at https://aka.ms/mysecurityinfo. The Microsoft Authenticator app is a quick start, and a passkey is better.</li>
+<li>Until then, check the sign-in logs for anything odd on these accounts.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Sipho Dlamini (sipho.dlamini@contoso.com)</b>: User Administrator through the group Helpdesk Admins. Nothing set up.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods" rel="noreferrer">The sign-in methods Entra offers</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>1 admin can only use a text, call or email as the second step</b> <span>Better than nothing, but codes sent by text can be caught or tricked out of people.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Ask them to add one today at https://aka.ms/mysecurityinfo. The Microsoft Authenticator app is a quick start, and a passkey is better.</li>
+<li>Microsoft recommends phishing-resistant sign-in for admins: a passkey or FIDO2 security key, Windows Hello for Business, or certificate-based sign-in.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Marco Rossi (marco.rossi@contoso.com)</b>: Global Administrator. Set up: mobilePhone.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-methods" rel="noreferrer">The sign-in methods Entra offers</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>3 admins have no phishing-resistant way to sign in</b> <span>A fake sign-in page can still pass on an app approval or a code.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Microsoft recommends phishing-resistant sign-in for admins: a passkey or FIDO2 security key, Windows Hello for Business, or certificate-based sign-in.</li>
+<li>Once they all have one, require it with Conditional Access. Microsoft has a ready-made policy for this, for admins only.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Nora Field (nora.field@contoso.com)</b>: User Administrator. Set up: microsoftAuthenticatorPush, softwareOneTimePasscode.</li>
+<li><b>Also</b>: the 2 admins in the lines above.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa" rel="noreferrer">Require phishing-resistant sign-in for admins</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>1 admin account comes from your on-site Active Directory</b> <span>If the on-site servers are broken into, these admins go with them.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Microsoft recommends cloud-only accounts for Entra admin roles. Make one for each admin and move the roles over.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Marco Rossi (marco.rossi@contoso.com)</b>: Global Administrator. Synced from Active Directory.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/best-practices" rel="noreferrer">Best practice for admin roles</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>1 switched-off account still holds admin roles</b> <span>Nobody can sign in to them now, but switching one back on brings the role back too.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Take the roles off, under Roles and admins in the Entra admin centre.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Old Contractor (contractor@contoso.com)</b>: Intune Administrator. Switched off.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/manage-roles-portal" rel="noreferrer">Assign and remove admin roles</a> (Microsoft)</p>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>2</b> things look fine</summary><div class="more"><ul>
+<li>2 admins have a phishing-resistant way to sign in.</li>
+<li>3 Global Administrators, within Microsoft&#39;s advice of fewer than five.</li>
+</ul></div></details>
+<details><summary><b>0</b> things couldn't be checked, and 7 more this tool never looks at</summary><div class="more" id="unchecked">
+<h3>Look at these by hand</h3><ul>
+<li>Whether a Conditional Access policy really asks admins for the second step. Having one set up isn&#39;t the same as being asked for it.</li>
+<li>Roles people are eligible for in Privileged Identity Management, but haven&#39;t switched on right now</li>
+<li>Roles in Azure subscriptions, and in admin centres with their own, like Intune, Exchange and Defender</li>
+<li>Apps that hold admin roles. They don&#39;t sign in with a second step at all.</li>
+<li>Partners and other companies that can manage your tenant</li>
+<li>Admin accounts that several people share</li>
+<li>Whether the PCs your admins sign in from are safe</li>
+</ul></div></details>
+<details><summary>What was checked, on 24 December 2026, 23:42</summary><div class="more"><ul>
+<li>3 admin roles in use, and who holds each one right now.</li>
+<li>1 app also holds admin roles. Those are left out, since apps don&#39;t sign in with a second step.</li>
+<li>What each of the 5 switched-on admins has set up to sign in with, from Entra&#39;s sign-in methods report.</li>
+</ul></div></details></div>
+<footer>Nothing was changed, this only reads. It names your admins, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>

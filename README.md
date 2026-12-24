@@ -11,15 +11,24 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 | Somebody resigns | [leaver-check](skills/leaver-check) | What to sort out before you disable the account |
 | A policy or app won't land on a PC | [intune-fault-finder](skills/intune-fault-finder) | The likeliest reason, and what to try first |
 | Your boss asks which AI apps can read company mail | [ai-app-access](skills/ai-app-access) | The apps, who let them in, and how to switch them off |
+| You'd rather not find out on Monday that an app stopped working | [app-secrets](skills/app-secrets) | Secrets and single sign-on certificates that run out soon, and who owns each app |
+| Someone asks where the licence money goes | [unused-accounts](skills/unused-accounts) | Accounts nobody has used in 90 days, and the licences they still hold |
+| You want to know if your admins are an easy target | [admin-sign-in](skills/admin-sign-in) | Admins with no second step or a weak one, and how many Global Administrators you have |
 
 ![A one-page list of 8 things to do before a made-up leaver called Sam goes](docs/leaver-check.png)
 
 <details>
-<summary><b>See what the other two give you</b></summary>
+<summary><b>See what the other five give you</b></summary>
 
 ![A made-up PC with 7 things to look at, starting with a restart and a setting that won't work on Windows Pro](docs/intune-fault-finder.png)
 
 ![4 made-up AI apps that can reach company data, widest reach first](docs/ai-app-access.png)
+
+![Made-up apps whose secrets and certificates run out in the next 90 days, soonest first](docs/app-secrets.png)
+
+![4 made-up accounts nobody has used in 90 days, with the licences they hold](docs/unused-accounts.png)
+
+![2 of 5 made-up admins have a phishing-resistant way to sign in, worst first](docs/admin-sign-in.png)
 
 </details>
 
@@ -43,11 +52,24 @@ Open a folder, read the script, copy it, run it. Each script is one file that st
 powershell -ExecutionPolicy Bypass -File .\leaver-check.ps1 -User sam.okafor@contoso.com
 powershell -ExecutionPolicy Bypass -File .\intune-fault-finder.ps1 -Setting AllowWindowsSpotlight
 powershell -ExecutionPolicy Bypass -File .\ai-app-access.ps1
+powershell -ExecutionPolicy Bypass -File .\app-secrets.ps1
+powershell -ExecutionPolicy Bypass -File .\unused-accounts.ps1
+powershell -ExecutionPolicy Bypass -File .\admin-sign-in.ps1
 ```
 
-`leaver-check` and `ai-app-access` sign in to your tenant, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder needs nothing, you just run it on the PC with the problem.
+All but the fault finder sign in to your tenant, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder needs nothing, you just run it on the PC with the problem. Add `-Demo` to any of them to try it on a made-up company first.
 
-Signing in asks for read-only permissions: `Directory.Read.All`, plus `DeviceManagementManagedDevices.Read.All` for the leaver check or `Policy.Read.All` for the AI apps. An admin may have to approve them, and that approval is saved in your tenant for Microsoft's Graph PowerShell app.
+Signing in asks for read-only permissions only. An admin may have to approve them, and that approval is saved in your tenant for Microsoft's Graph PowerShell app.
+
+| Check | Permissions | Also needs |
+| --- | --- | --- |
+| leaver-check | `Directory.Read.All`, `DeviceManagementManagedDevices.Read.All` | |
+| ai-app-access | `Directory.Read.All`, `Policy.Read.All` | |
+| app-secrets | `Directory.Read.All` | |
+| unused-accounts | `Directory.Read.All`, `AuditLog.Read.All` | Entra ID P1 or P2 for sign-in dates |
+| admin-sign-in | `Directory.Read.All`, `AuditLog.Read.All` | Entra ID P1 or P2 for sign-in methods |
+
+Without P1 or P2, the last two still do what they can, and say what they couldn't check.
 
 ## Use it through your AI
 
@@ -55,7 +77,7 @@ Install the skill, then say something like *"Sam is leaving on Friday"* or *"Why
 
 It has to be an AI app that runs on your own PC. A web chat can't reach your tenant.
 
-**Claude Code:** pick the bundles you want.
+**Claude Code:** pick the bundles you want. *people* has leaver-check and unused-accounts, *intune* has the fault finder, and *security* has ai-app-access, app-secrets and admin-sign-in.
 
 ```
 /plugin marketplace add kumimodev/it-admin-toolkit
@@ -70,7 +92,7 @@ It has to be an AI app that runs on your own PC. A web chat can't reach your ten
 
 Saying "read-only" is easy, so here's how it's kept true:
 
-- The two that sign in talk to Microsoft Graph in one place only, and that line is written as `GET`. There's no switch to change it.
+- The five that sign in talk to Microsoft Graph in one place only, and that line is written as `GET`. There's no switch to change it.
 - They ask only for `.Read.All` permissions, and a test checks every one. The fault finder doesn't sign in at all.
 - A test reads each script without running it, and fails the build on any command that isn't on a short allowed list. So `Update-MgUser`, `Remove-...`, a `PATCH`, a registry write or a web download can't slip in. A new command has to be added to the list on purpose, where it shows up in review. [The list is here](tests/ReadOnlyGuard.ps1).
 - The one thing a script writes is its own page, in the folder you run it from. It won't replace a page that's already there unless you add `-Force`.
@@ -86,7 +108,7 @@ On a real check, the screen shows counts and what to do. The names of people, ap
 
 This is a first version, so please read this bit.
 
-- **Tested:** all three with made-up data, by 129 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All three demos run on GitHub's Windows machines in both versions. The first two demos also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
+- **Tested:** all six with made-up data, by 203 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All six demos run on GitHub's Windows machines in both versions. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
 - **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again.
 
 Try it on a test tenant first, and get an okay before you run it at work. [The full table is here](SOURCES.md#what-has-been-tested), with every Microsoft page the scripts are built on.
