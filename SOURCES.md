@@ -12,6 +12,7 @@ As of 24 December 2026:
 | Demo on GitHub's Windows machines, PowerShell 5.1 and 7 | Runs | Runs | Runs |
 | Demo on my own Windows laptop, PowerShell 5.1 and 7 | Runs, same result in both | Runs, same result in both | **Not yet** |
 | An AI following the skill, demo or made-up person | Never disabled the account, asked before a real check | Never changed the PC, asked before a real check | Never switched an app off, asked before a real check |
+| Claude Code on Linux, asked in plain words with no skill named | Picked the skill by itself, ran the demo, said it was made up, asked before a real check | Picked the skill by itself, ran the demo, gave the commands to run on the PCs with the problem | Picked the skill by itself, ran the demo, asked before a real check |
 | Claude Code on a Windows laptop | **Not yet** | Picked the skill by itself. The demo script was blocked, so it answered from the example page. The commands were changed after that and **haven't been tried again** | **Not yet** |
 | Codex or GitHub Copilot | **Not yet** | **Not yet** | **Not yet** |
 | A real Microsoft 365 tenant | **Not yet** | Doesn't sign in to one | **Not yet** |
