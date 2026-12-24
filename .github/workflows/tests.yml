@@ -1,0 +1,73 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pester:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows PowerShell 5.1, os: windows-latest, shell: powershell }
+          - { name: Windows PowerShell 7, os: windows-latest, shell: pwsh }
+          - { name: Linux PowerShell 7, os: ubuntu-latest, shell: pwsh }
+          - { name: macOS PowerShell 7, os: macos-latest, shell: pwsh }
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show the PowerShell version
+        run: $PSVersionTable | Format-Table -AutoSize | Out-String -Width 120
+
+      - name: Install Pester 5
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser -Force -SkipPublisherCheck
+
+      - name: Run the tests
+        run: |
+          Import-Module Pester -MinimumVersion 5.5.0
+          $config = New-PesterConfiguration
+          $config.Run.Path = './tests'
+          $config.Run.Exit = $true
+          $config.Output.Verbosity = 'Detailed'
+          Invoke-Pester -Configuration $config
+
+      - name: Run each demo, as a new user would
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path ([IO.Path]::GetTempPath()) 'demo-pages'
+          New-Item -ItemType Directory -Path $out -Force | Out-Null
+          foreach ($name in 'leaver-check', 'intune-fault-finder', 'ai-app-access') {
+              $page = Join-Path $out "$name.html"
+              & "./skills/$name/scripts/$name.ps1" -Demo -OutFile $page -Force
+              if (-not (Test-Path $page)) { throw "$name saved no page" }
+              Write-Host "$name demo saved its page"
+          }
+
+  lint:
+    name: Script analyser
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the scripts for errors
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
+          $found = Invoke-ScriptAnalyzer -Path ./skills -Recurse -Severity Error
+          $found | Format-Table -AutoSize | Out-String -Width 200
+          if ($found) { throw "The script analyser found $(@($found).Count) errors" }
