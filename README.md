@@ -1,5 +1,7 @@
 # it-admin-toolkit
 
+[![tests](https://github.com/kumimodev/it-admin-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/kumimodev/it-admin-toolkit/actions/workflows/tests.yml) ![PowerShell 5.1 and 7](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE) ![Read-only](https://img.shields.io/badge/changes%20to%20your%20tenant-none-2ea44f) [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 **Small checks for Microsoft 365 and Intune admins. Run the script yourself, or let your AI run it for you.**
 
 Each one answers a question you get at work, and ends with a short to-do list. The scripts only read. They can't switch off an account, an app or a policy, that part stays with you.
@@ -55,6 +57,16 @@ It has to be an AI app that runs on your own PC. A web chat can't reach your ten
 
 **Codex or GitHub Copilot:** copy a skill's folder into `.agents/skills` in your home folder. Both read skills from there, says [OpenAI](https://learn.chatgpt.com/docs/build-skills) and [GitHub](https://docs.github.com/en/copilot/concepts/customizations/agent-skills). I haven't tried either one yet.
 
+## How it stays read-only
+
+Saying "read-only" is easy, so here's how it's kept true:
+
+- The two that sign in talk to Microsoft Graph in one place only, and that line is written as `GET`. There's no switch to change it.
+- They ask only for `.Read.All` permissions, and a test checks every one. The fault finder doesn't sign in at all.
+- A test reads each script without running it, and fails the build on any command that isn't on a short allowed list. So `Update-MgUser`, `Remove-...`, a `PATCH`, a registry write or a web download can't slip in. A new command has to be added to the list on purpose, where it shows up in review. [The list is here](tests/ReadOnlyGuard.ps1).
+- The one thing a script writes is its own page, in the folder you run it from. It won't replace a page that's already there unless you add `-Force`.
+- The page holds no scripts and loads nothing from the internet.
+
 ## What your AI gets to see
 
 On a real check, the screen shows counts and what to do. The names of people, apps and PCs it finds only go into the page saved on your PC.
@@ -65,12 +77,12 @@ On a real check, the screen shows counts and what to do. The names of people, ap
 
 This is a first version, so please read this bit.
 
-- **Tested:** all three with made-up data. The first two demos also ran on a Windows laptop, just before some small fixes.
-- **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, `ai-app-access` on Windows, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again.
+- **Tested:** all three with made-up data, by 129 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All three demos run on GitHub's Windows machines in both versions. The first two demos also ran on my own Windows laptop.
+- **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again.
 
 Try it on a test tenant first, and get an okay before you run it at work. [The full table is here](SOURCES.md#what-has-been-tested), with every Microsoft page the scripts are built on.
 
-If one gets something wrong, open an issue and say what you saw. Leave out names and tenant details, issues are public.
+If one gets something wrong, [open an issue](https://github.com/kumimodev/it-admin-toolkit/issues/new/choose) and say what you saw. Leave out names and tenant details, issues are public. Ideas for new checks are welcome too, and [here's how to help](CONTRIBUTING.md).
 
 ## Practise on something that isn't work
 
