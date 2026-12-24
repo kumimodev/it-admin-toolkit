@@ -56,6 +56,14 @@ jobs:
               Write-Host "$name demo saved its page"
           }
 
+      - name: Run the exact command from the README, in a new Windows PowerShell
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          powershell -ExecutionPolicy Bypass -File .\skills\leaver-check\scripts\leaver-check.ps1 -Demo
+          if errorlevel 1 exit /b 1
+          dir leaver-check-*.html
+
   lint:
     name: Script analyser
     runs-on: ubuntu-latest
