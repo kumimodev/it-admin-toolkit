@@ -1,0 +1,39 @@
+{
+  "name": "it-admin-toolkit",
+  "owner": {
+    "name": "kumimo"
+  },
+  "description": "Small, read-only skills for Microsoft 365 and Intune admins",
+  "plugins": [
+    {
+      "name": "people",
+      "source": "./",
+      "strict": false,
+      "category": "people",
+      "description": "Joiners, leavers and who has access to what",
+      "skills": [
+        "./skills/leaver-check"
+      ]
+    },
+    {
+      "name": "intune",
+      "source": "./",
+      "strict": false,
+      "category": "intune",
+      "description": "Find out why policies and apps don't land on a PC",
+      "skills": [
+        "./skills/intune-fault-finder"
+      ]
+    },
+    {
+      "name": "security",
+      "source": "./",
+      "strict": false,
+      "category": "security",
+      "description": "Who and what can get at your company's data",
+      "skills": [
+        "./skills/ai-app-access"
+      ]
+    }
+  ]
+}
