@@ -1,0 +1,26 @@
+name: links
+
+# Microsoft moves its pages around. This checks every link once a week,
+# and on every change, so a dead one gets noticed.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every link
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --max-retries 3 --accept 200,206,429 --exclude adamtheautomator.com './**/*.md'
+          fail: true
+# adamtheautomator.com turns away link checkers, so it is checked by hand instead.
