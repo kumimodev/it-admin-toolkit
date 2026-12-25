@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PC info</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+table.facts th { width: 11rem; color: var(--soft); font-weight: 400; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. This PC and everything on it are made up.</p>
+<h1>5 things worth fixing on this PC</h1><p class="purpose">Contoso Computers Notebook 14 G7. Most urgent first. Click a line for what to do.</p>
+<p class="alert"><a href="#unchecked">1 thing couldn't be checked</a>, so this list may be missing something.</p>
+<table class="facts"><tbody>
+<tr><th>PC name</th><td>LT-0217</td></tr>
+<tr><th>Maker and model</th><td>Contoso Computers Notebook 14 G7</td></tr>
+<tr><th>Serial number</th><td>PF3K9XQ2</td></tr>
+<tr><th>BIOS</th><td>N2CET61W (1.44), dated 26 Dec 2022</td></tr>
+<tr><th>Windows</th><td>Microsoft Windows 11 Pro 24H2, build 26100.4061</td></tr>
+<tr><th>Processor</th><td>Contoso Core i5-1145G7 @ 2.60GHz</td></tr>
+<tr><th>Memory</th><td>15.8 GB</td></tr>
+<tr><th>Drive C:</th><td>8.5 GB free of 237.9 GB</td></tr>
+<tr><th>Last restart</th><td>2 Dec 2026, 23 days ago</td></tr>
+<tr><th>Last Windows update</th><td>3 Nov 2026, 52 days ago</td></tr>
+<tr><th>Joined to</th><td>Microsoft Entra</td></tr>
+<tr><th>Battery</th><td>holds 53% of what it did when new</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><details><summary><b>Drive C: is nearly full: 8.5 GB free, 3%</b> <span>Updates fail and everything slows down when the disk is full.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Open Settings, System, Storage, and run Cleanup recommendations. Turning on Storage Sense keeps it tidy after that.</li>
+<li>Look in Downloads, and for big old files in the user&#39;s folders. OneDrive Files On-Demand frees space without deleting anything.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/windows/configuration/storage/storage-sense" rel="noreferrer">Storage Sense</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>It hasn&#39;t restarted for 23 days</b> <span>A lot of odd problems go away after a restart, and updates need one.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Restart it. Use Restart, not Shut down: with Fast Startup on, Shut down doesn&#39;t fully restart Windows.</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>The last Windows update was 52 days ago</b> <span>Windows normally gets security updates every month.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Open Settings, Windows Update, and check for updates. If it shows an error, search for the error code on Microsoft&#39;s site.</li>
+<li>If your company manages updates with Intune, check the PC is in an update ring.</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>The battery only holds 53% of what it did when new</b> <span>It won&#39;t last long away from the charger. The line at 60% is a rule of thumb, not a Microsoft one.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>For a full report, run powercfg /batteryreport in a command window and open the page it makes.</li>
+<li>If the PC is under warranty, ask the maker about a new battery.</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>The BIOS is from 2022</b> <span>Makers fix security holes and bugs in BIOS updates.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Look the model up on the maker&#39;s site, or use their update tool, to see if there&#39;s a newer one. Check BitLocker&#39;s recovery key is saved before updating.</li>
+</ul>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>3</b> things look fine</summary><div class="more"><ul>
+<li>It runs Microsoft Windows 11 Pro.</li>
+<li>Secure Boot is on.</li>
+<li>The TPM is on, version 2.0.</li>
+</ul></div></details>
+<details><summary><b>1</b> thing couldn't be checked, and 7 more this tool never looks at</summary><div class="more" id="unchecked">
+<ul>
+<li><b>BitLocker</b>: Windows wants an administrator for this</li>
+</ul>
+<h3>Look at these by hand</h3><ul>
+<li>Warranty. Look the serial number up on the maker&#39;s website.</li>
+<li>Whether a newer BIOS or driver is out. Only the maker&#39;s site or tool knows.</li>
+<li>Hardware faults, like a failing disk or a bad memory stick</li>
+<li>Antivirus, firewall and other security software</li>
+<li>Which apps are installed, and whether they are up to date</li>
+<li>Intune policies and apps. The intune-fault-finder in this toolkit does those.</li>
+<li>Anything about the person who uses it</li>
+</ul></div></details>
+<details><summary>What was checked, on 25 December 2026, 16:25</summary><div class="more"><ul>
+<li>The BIOS, maker, model and serial number, from Windows&#39; own hardware list</li>
+<li>Windows, the processor, memory and disks</li>
+<li>When it last restarted, whether a restart is waiting, and the list of installed updates</li>
+<li>How it is joined, from dsregcmd /status</li>
+<li>Secure Boot, the TPM and BitLocker on the Windows drive. The last two need an administrator.</li>
+<li>The battery&#39;s full charge against what it held when new</li>
+</ul></div></details></div>
+<footer>Nothing was changed, this only reads. It names this PC and its serial number, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>

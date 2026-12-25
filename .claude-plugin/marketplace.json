@@ -39,6 +39,16 @@
         "./skills/admin-sign-in",
         "./skills/app-secrets"
       ]
+    },
+    {
+      "name": "helpdesk",
+      "source": "./",
+      "strict": false,
+      "category": "helpdesk",
+      "description": "Day-to-day checks for the PC in front of you: serial number, BIOS, health and more",
+      "skills": [
+        "./skills/pc-info"
+      ]
     }
   ]
 }

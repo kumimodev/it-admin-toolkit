@@ -1,5 +1,12 @@
 # Change log
 
+## 0.6.0, December 2026
+
+Day-to-day scripts, for the PC in front of you.
+
+- **pc-info:** a PC's serial number, maker and model, BIOS version and date, Windows version and build, processor, memory, disks, last restart, last update, join type, TPM, Secure Boot, BitLocker and battery health on one page. It also lists what's worth fixing, like a nearly full disk, a restart that's due, updates that stopped, Windows 10, or a worn battery.
+- A new bundle for Claude Code, *helpdesk*, for these day-to-day scripts.
+
 ## 0.5.0, December 2026
 
 - **Get-Help works now.** A line at the top of every script stopped PowerShell from finding its help, so `Get-Help .\app-secrets.ps1 -Full` showed nothing useful. Fixed, with a test for each script.
