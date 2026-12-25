@@ -234,6 +234,79 @@ The lines at 90% memory, 80% processor and 10 startup apps are rules of thumb.
 | Groups, roles, manager and devices | [memberOf](https://learn.microsoft.com/en-us/graph/api/user-list-memberof), [manager](https://learn.microsoft.com/en-us/graph/api/user-list-manager), [ownedDevices](https://learn.microsoft.com/en-us/graph/api/user-list-owneddevices) |
 | Getting back in after losing a phone | [Temporary Access Pass](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass) |
 
+## disk-space
+
+| Part | Page |
+| --- | --- |
+| Storage Sense, cleanup recommendations, Disk Cleanup, and that old Windows lets you go back | [Free up drive space in Windows](https://support.microsoft.com/en-us/windows/free-up-drive-space-in-windows-85529ccb-c365-490d-b548-831022bc9b32) |
+| Turning hibernation off frees its file | [Disable and re-enable hibernation](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/disable-and-re-enable-hibernation) |
+| User profiles, when each was last used, and which one is loaded | [Win32_UserProfile](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/ee886409(v=vs.85)) |
+| Files only in OneDrive (offline, recall on access) take no space | [File attribute constants](https://learn.microsoft.com/en-us/windows/win32/fileio/file-attribute-constants) |
+| How full each drive is | [Win32_LogicalDisk](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-logicaldisk) |
+
+The lines at 1 GB worth cleaning, 5 GB of downloads, 90 days for an old profile and 10% or 15 GB free are rules of thumb.
+
+## update-check
+
+| Part | Page |
+| --- | --- |
+| What each error code means, and the fix | [Common Windows Update errors](https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/common-windows-update-errors), [Windows Update error reference](https://learn.microsoft.com/en-us/windows/deployment/update/windows-update-error-reference) |
+| Reading the update history | [QueryHistory](https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nf-wuapi-iupdatesearcher-queryhistory), [GetTotalHistoryCount](https://learn.microsoft.com/en-us/windows/win32/api/wuapi/nf-wuapi-iupdatesearcher-gettotalhistorycount) |
+| Result codes: 2 succeeded, 3 with errors, 4 failed, 5 aborted | [OperationResultCode](https://learn.microsoft.com/en-us/windows/win32/api/wuapi/ne-wuapi-operationresultcode) |
+| Company update server (WUServer, UseWUServer) and automatic updates off (NoAutoUpdate) | [Windows Update settings](https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings) |
+| Monthly security updates | [Windows release cycle](https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle) |
+| Windows 10 support ended on 14 October 2025 | [Windows 10 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro) |
+
+The lines at 45 days with no monthly update, 7 days for Defender signatures and 10 GB free are rules of thumb.
+
+## crash-check
+
+| Part | Page |
+| --- | --- |
+| Stop code names | [Bug check code reference](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2) |
+| What to try after a blue screen: updates, drivers, hardware tests, 10 to 15% free disk | [Troubleshoot blue screen errors](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-or-blue-screen-error-troubleshooting) |
+| Kernel-Power 41, its BugcheckCode, and what a zero code usually means | [Event ID 41](https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart) |
+| Hardware error reports | [Windows Hardware Error Architecture](https://learn.microsoft.com/en-us/windows-hardware/drivers/whea/) |
+| Reading the logs | [Get-WinEvent](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent) |
+
+The plain-words hint next to each stop code is my short summary of its usual cause, not Microsoft's wording. The lines at 3 crashes and 3 freezes are rules of thumb.
+
+## office-check
+
+| Part | Page |
+| --- | --- |
+| Update channel IDs in the Office update address | [How to manage Microsoft 365 Apps channels (Microsoft Tech Community)](https://techcommunity.microsoft.com/blog/microsoft_365blog/how-to-manage-office-365-proplus-channels-for-it-pros/795813), [Change update channels](https://learn.microsoft.com/en-us/microsoft-365-apps/updates/change-update-channels) |
+| Product IDs like O365ProPlusRetail | [Product IDs for the Office Deployment Tool](https://learn.microsoft.com/en-us/microsoft-365/troubleshoot/installation/product-ids-supported-office-deployment-click-to-run) |
+| Office 2016 and 2019 support ended 14 October 2025 | [End of support in 2025](https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025) |
+| Office 2021 support ended in October 2026, and which versions may connect to Microsoft 365 | [Office LTSC 2021 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2021), [Microsoft 365 services connectivity](https://learn.microsoft.com/en-us/deployoffice/endofsupport/microsoft-365-services-connectivity) |
+| LoadBehavior 3 loads at start, and 2 after a failed load | [Registry entries for add-ins](https://learn.microsoft.com/en-us/visualstudio/vsto/registry-entries-for-vsto-add-ins) |
+| The 50 GB default limit for OST and PST files (MaxLargeFileSize) | [Outlook data file size limits](https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/data-files/configure-size-limit-outlook-data-files) |
+
+The lines at 90% full and 6 add-ins at start are rules of thumb.
+
+## share-check
+
+| Part | Page |
+| --- | --- |
+| Mapped drives and their state | [Win32_NetworkConnection](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-networkconnection) |
+| File sharing (SMB) uses port 445 | [Windows ports](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements) |
+| Listing saved credentials by name | [cmdkey](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/cmdkey) |
+| Changing a saved password | [Credential Manager](https://support.microsoft.com/en-us/windows/accessing-credential-manager-1b5c916a-6a16-889f-8581-fc16e8165ac0) |
+
+That group changes count from the next sign-in, and that drives mapped by address break when it changes, are general Windows know-how, not from one page.
+
+## app-list
+
+| Part | Page |
+| --- | --- |
+| The list of installed programs, and that InstallDate is the last time a program was serviced | [Uninstall registry key](https://learn.microsoft.com/en-us/windows/win32/msi/uninstall-registry-key) |
+| Why it doesn't use Win32_Product: reading it checks and repairs every installed package | [Win32_Product](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/legacy/aa394378(v=vs.85)) |
+| Criminals using legitimate remote access tools like ScreenConnect and AnyDesk | [CISA advisory AA23-025A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-025a) |
+| Classic Teams no longer available since 1 July 2025 | [End of availability for classic Teams](https://learn.microsoft.com/en-us/microsoftteams/teams-classic-client-end-of-availability) |
+| Office support dates | [2023](https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2023), [2025](https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2025), [Office LTSC 2021](https://learn.microsoft.com/en-us/lifecycle/products/office-ltsc-2021) |
+
+The list of remote access tools and the 7 days for "recently" are my own choices.
+
 ## Software they use
 
 | What | Licence | Used for |

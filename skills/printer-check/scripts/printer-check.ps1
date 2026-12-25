@@ -1,6 +1,6 @@
 #requires -Version 5.1
 <#PSScriptInfo
-.VERSION 0.6.0
+.VERSION 0.7.0
 .GUID 6848831a-a886-555a-9038-c211a9f168c4
 .AUTHOR kumimo
 .COMPANYNAME kumimo.dev

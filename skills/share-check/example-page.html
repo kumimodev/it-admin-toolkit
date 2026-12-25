@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shared drives</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+table.facts th { width: 11rem; color: var(--soft); font-weight: 400; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. This PC and everything on it are made up.</p>
+<h1>6 things in the way of the shared drives</h1><p class="purpose">In the order a help desk would check them. Click a line for what to do.</p>
+<table class="facts"><tbody>
+<tr><th>Drive H:</th><td>\\fs01\home$\jonas: opens fine</td></tr>
+<tr><th>Drive P:</th><td>\\fs01\projects: opens fine (Windows says: disconnected)</td></tr>
+<tr><th>Drive S:</th><td>\\fs01\sales: no access</td></tr>
+<tr><th>Drive T:</th><td>\\192.168.1.20\scans: server not answering (Windows says: error)</td></tr>
+<tr><th>Drive X:</th><td>\\oldnas\archive: server name not found (Windows says: not connected)</td></tr>
+<tr><th>Saved passwords in Windows</th><td>2 entries, names only, no passwords read</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><details><summary><b>1 server can&#39;t be found by name: oldnas</b> <span>The PC can&#39;t look up the server&#39;s address. Off the office network, that usually means the VPN isn&#39;t connected.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Connect the VPN if working from home, then try again.</li>
+<li>Check the server&#39;s name with your IT team: it may have been renamed or moved.</li>
+<li>Run network-check from this toolkit to see if name lookups work at all.</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>1 server found but not answering on the file-sharing port: 192.168.1.20</b> <span>File sharing uses port 445. No answer means the server is off, a firewall is in the way, or the VPN doesn&#39;t reach it.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Check whether colleagues can reach it. If nobody can, the server is the problem: tell your IT team.</li>
+<li>If only this PC can&#39;t, check the VPN, and that no security app blocks file sharing.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/service-overview-and-network-port-requirements" rel="noreferrer">Windows ports, including SMB on 445</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>No access to 1 share: S: \\fs01\sales</b> <span>The server answered, but turned this person away.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Ask the share&#39;s owner, or your IT team, to give access. Usually that means adding the person to a group.</li>
+<li>If they were added recently, sign out of Windows and back in: group changes only count from the next sign-in.</li>
+<li>If a saved password for this server is listed below, it may be old. See that line.</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>1 drive not connected, though the server answers: P:</b> <span>Windows didn&#39;t reconnect it at sign-in, often because the network or VPN came up after Windows tried.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Open the drive in File Explorer: that usually reconnects it.</li>
+<li>If it asks for a password, use the work account. If it still fails, check the saved password line below.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-networkconnection" rel="noreferrer">How Windows reports mapped drives</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>Windows has a saved password for 1 of these servers</b> <span>If the person&#39;s password changed since, Windows keeps trying the old one, which can lock the account or block the drive.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>If the password changed recently: Control Panel, Credential Manager, Windows Credentials, find the server, Edit, and put in the new one. Or Remove it and sign in again when asked.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Saved password for</b>: fs01</li>
+</ul>
+<p><a href="https://support.microsoft.com/en-us/windows/accessing-credential-manager-1b5c916a-6a16-889f-8581-fc16e8165ac0" rel="noreferrer">Credential Manager</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>1 drive mapped by address, not by name</b> <span>If the server ever gets a new address, the drive breaks. A name keeps working.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Ask your IT team for the server&#39;s name and map the drive with that instead.</li>
+</ul>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>1</b> thing looks fine</summary><div class="more"><ul>
+<li>2 shares opened fine.</li>
+</ul></div></details>
+<details><summary><b>0</b> things couldn't be checked, and 6 more this tool never looks at</summary><div class="more" id="unchecked">
+<h3>Look at these by hand</h3><ul>
+<li>Who has permission on the share. The server&#39;s owner, or your IT team, can see that.</li>
+<li>Folders deeper in the share. It only lists the top.</li>
+<li>OneDrive and SharePoint libraries synced to the PC</li>
+<li>Drives that a script or Group Policy maps at sign-in but hasn&#39;t mapped yet</li>
+<li>Whether the VPN is the right one. network-check in this toolkit looks at the connection itself.</li>
+<li>Other people who use this PC. It reads the drives of whoever runs it.</li>
+</ul></div></details>
+<details><summary>What was checked, on 25 December 2026, 22:35</summary><div class="more"><ul>
+<li>Every network drive mapped for whoever runs it, including ones saved to reconnect at sign-in, plus any share given with -Path</li>
+<li>For each server: whether its name can be looked up, and whether it answers on port 445. The connection is closed straight away and no data is sent</li>
+<li>For each share whose server answered: whether the top of it can be listed</li>
+<li>The names of passwords Windows has saved for servers. No password is read</li>
+</ul></div></details></div>
+<footer>Nothing was changed, this only reads. It names your company's file servers and shares, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>

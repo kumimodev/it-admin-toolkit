@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crashes</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+table.facts th { width: 11rem; color: var(--soft); font-weight: 400; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. This PC and everything on it are made up.</p>
+<h1>3 kinds of crash on this PC</h1><p class="purpose">Most serious first. Click a line for what it usually means and what to try.</p>
+<table class="facts"><tbody>
+<tr><th>Windows</th><td>Windows 11 Pro, build 26100</td></tr>
+<tr><th>Last started</th><td>today</td></tr>
+<tr><th>Blue screens</th><td>4 in 30 days</td></tr>
+<tr><th>Sudden power-offs</th><td>1 in 30 days</td></tr>
+<tr><th>Hardware errors</th><td>0 in 30 days</td></tr>
+<tr><th>App crashes</th><td>5 in 30 days</td></tr>
+<tr><th>Apps not responding</th><td>1 in 30 days</td></tr>
+<tr><th>Crash dump files</th><td>4, newest today</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><details><summary><b>4 blue screens in the last 30 days</b> <span>Each line is a stop code from the blue screen, and what usually causes it. The same code again and again points at one cause.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Update the graphics driver from the PC maker or the graphics card maker.</li>
+<li>Update drivers, starting with any installed or updated just before the crashes began. If it started after a driver update, roll that driver back in Device Manager.</li>
+<li>Install the latest Windows updates, and keep 10 to 15% of the disk free, as Microsoft suggests.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>0x00000116 VIDEO_TDR_FAILURE</b>: 3 times, last today. the graphics driver stopped responding and couldn&#39;t recover</li>
+<li><b>0x0000009F DRIVER_POWER_STATE_FAILURE</b>: 1 time, last 15 days ago. a driver didn&#39;t cope with sleep, wake or shut down</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-or-blue-screen-error-troubleshooting" rel="noreferrer">Troubleshoot blue screen errors</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>The PC turned off or restarted without warning once</b> <span>No blue screen was recorded, so Windows didn&#39;t choose to stop. Microsoft lists the usual causes: the power button held down because it froze, a drained or removed battery, the plug pulled or a power cut, or a weak or faulty power supply.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Ask the person first: did they hold the power button because it froze? That counts here too.</li>
+<li>On a laptop, check the battery and charger: pc-info in this toolkit shows battery health.</li>
+<li>On a desktop, check the plug and the power supply. If it happens when the PC is working hard, check the vents and fans too.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart" rel="noreferrer">Event ID 41: unexpected restarts</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>1 app keeps crashing</b> <span>It crashed at least 3 times in 30 days.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Update the app. For Microsoft 365 apps, open Word or Outlook, File, Account, Update Options, Update Now.</li>
+<li>Repair it: Settings, Apps, Installed apps, the app&#39;s menu, Modify or Advanced options, Repair.</li>
+<li>If it&#39;s Outlook, try starting it with outlook.exe /safe to rule out add-ins.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Outlook (OUTLOOK.EXE)</b>: 4 crashes, last 1 day ago</li>
+</ul>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>2</b> things look fine</summary><div class="more"><ul>
+<li>No hardware errors recorded.</li>
+<li>No app froze 3 or more times.</li>
+</ul></div></details>
+<details><summary><b>0</b> things couldn't be checked, and 7 more this tool never looks at</summary><div class="more" id="unchecked">
+<h3>Look at these by hand</h3><ul>
+<li>What&#39;s inside the crash dump files. That needs WinDbg, Microsoft&#39;s debugger.</li>
+<li>Which driver caused a blue screen. The stop code points at the kind of problem, the dump names the driver.</li>
+<li>Crashes older than the days it looked at, or after the logs were cleared</li>
+<li>Disk health (SMART). The PC maker&#39;s tool or the disk maker&#39;s tool can read it.</li>
+<li>Temperatures and fans</li>
+<li>Apps that close without Windows logging a crash</li>
+<li>Crashes inside a browser tab, which the browser handles itself</li>
+</ul></div></details>
+<details><summary>What was checked, on 25 December 2026, 19:11</summary><div class="more"><ul>
+<li>The System log for the last 30 days: every unexpected restart (Kernel-Power 41), with its stop code if there was a blue screen</li>
+<li>Hardware error reports (WHEA-Logger)</li>
+<li>The Application log: app crashes (Application Error 1000) and apps that stopped responding (Application Hang 1002)</li>
+<li>How many crash dump files are in the Minidump folder, without opening them</li>
+</ul></div></details></div>
+<footer>Nothing was changed, this only reads. It names the apps that crashed on this PC, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>

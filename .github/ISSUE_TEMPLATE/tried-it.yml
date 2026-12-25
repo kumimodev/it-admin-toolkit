@@ -13,7 +13,7 @@ body:
     attributes:
       label: Which check?
       multiple: true
-      options: [leaver-check, intune-fault-finder, ai-app-access, app-secrets, unused-accounts, admin-sign-in, ownerless-groups, quiet-devices, pc-info, slow-pc, network-check, printer-check, user-lookup, check-all]
+      options: [leaver-check, intune-fault-finder, ai-app-access, app-secrets, unused-accounts, admin-sign-in, ownerless-groups, quiet-devices, pc-info, slow-pc, network-check, printer-check, disk-space, update-check, crash-check, office-check, share-check, app-list, user-lookup, check-all]
     validations:
       required: true
   - type: dropdown
