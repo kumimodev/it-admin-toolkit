@@ -22,11 +22,12 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 | When this happens | Use | You get |
 | --- | --- | --- |
 | The ticket needs the serial number, or someone asks "can it run Windows 11?" | [pc-info](skills/pc-info) | Serial number, model, BIOS, Windows, disk, battery and security on one page, and what's worth fixing |
+| "My PC is so slow" | [slow-pc](skills/slow-pc) | What's eating the memory and the processor right now, and the likely reasons, biggest first |
 
 ![A one-page list of 8 things to do before a made-up leaver called Sam goes](docs/leaver-check.png)
 
 <details>
-<summary><b>See what the other eight give you</b></summary>
+<summary><b>See what the other nine give you</b></summary>
 
 ![A made-up PC with 7 things to look at, starting with a restart and a setting that won't work on Windows Pro](docs/intune-fault-finder.png)
 
@@ -43,6 +44,8 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 ![5 made-up devices that have gone quiet for 90 days or more, Intune first](docs/quiet-devices.png)
 
 ![A made-up laptop's serial number, BIOS, Windows and disk on one page, with 5 things worth fixing](docs/pc-info.png)
+
+![A made-up slow laptop: memory 94% used, the antivirus busy, and 4 likely reasons](docs/slow-pc.png)
 
 </details>
 
@@ -86,9 +89,10 @@ powershell -ExecutionPolicy Bypass -File .\admin-sign-in.ps1
 powershell -ExecutionPolicy Bypass -File .\ownerless-groups.ps1
 powershell -ExecutionPolicy Bypass -File .\quiet-devices.ps1
 powershell -ExecutionPolicy Bypass -File .\pc-info.ps1
+powershell -ExecutionPolicy Bypass -File .\slow-pc.ps1
 ```
 
-All but the fault finder and pc-info sign in to your tenant, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder and pc-info need nothing, you just run them on the PC. Add `-Demo` to any of them to try it on a made-up company first.
+The ones that look at your tenant sign in, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder and the day-to-day ones need nothing, you just run them on the PC. Add `-Demo` to any of them to try it on made-up data first.
 
 Signing in asks for read-only permissions only. An admin may have to approve them, and that approval is saved in your tenant for Microsoft's Graph PowerShell app.
 
@@ -110,7 +114,7 @@ Install the skill, then say something like *"Sam is leaving on Friday"* or *"Why
 
 It has to be an AI app that runs on your own PC. A web chat can't reach your tenant.
 
-**Claude Code:** pick the bundles you want. *people* has leaver-check, unused-accounts and ownerless-groups, *intune* has the fault finder and quiet-devices, *security* has ai-app-access, app-secrets and admin-sign-in, and *helpdesk* has pc-info.
+**Claude Code:** pick the bundles you want. *people* has leaver-check, unused-accounts and ownerless-groups, *intune* has the fault finder and quiet-devices, *security* has ai-app-access, app-secrets and admin-sign-in, and *helpdesk* has pc-info and slow-pc.
 
 ```
 /plugin marketplace add kumimodev/it-admin-toolkit
@@ -141,8 +145,8 @@ On a real check, the screen shows counts and what to do. The names of people, ap
 
 This is a first version, so please read this bit.
 
-- **Tested:** all nine, and check-all, with made-up data, by 307 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All nine demos and check-all run on GitHub's Windows machines in both versions. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
-- **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again. If you try one on a test tenant, [tell me how it went](https://github.com/kumimodev/it-admin-toolkit/issues/new?template=tried-it.yml), good or bad.
+- **Tested:** all ten, and check-all, with made-up data, by 329 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All ten demos and check-all run on GitHub's Windows machines in both versions. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
+- **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, pc-info and slow-pc on a real Windows PC (only their demos and the program sampling ran so far), and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again. If you try one on a test tenant, [tell me how it went](https://github.com/kumimodev/it-admin-toolkit/issues/new?template=tried-it.yml), good or bad.
 
 Try it on a test tenant first, and get an okay before you run it at work. [The full table is here](SOURCES.md#what-has-been-tested), with every Microsoft page the scripts are built on.
 

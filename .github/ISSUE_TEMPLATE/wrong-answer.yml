@@ -10,14 +10,14 @@ body:
     id: check
     attributes:
       label: Which check?
-      options: [leaver-check, intune-fault-finder, ai-app-access, app-secrets, unused-accounts, admin-sign-in, ownerless-groups, quiet-devices, check-all]
+      options: [leaver-check, intune-fault-finder, ai-app-access, app-secrets, unused-accounts, admin-sign-in, ownerless-groups, quiet-devices, pc-info, slow-pc, check-all]
     validations:
       required: true
   - type: textarea
     id: said
     attributes:
       label: What it said
-      description: Paste what it printed on screen. That part has no names in it.
+      description: Paste what it printed on screen. For the tenant checks that part has no names in it. pc-info shows the PC's name and serial number, so take those out first.
       render: text
     validations:
       required: true

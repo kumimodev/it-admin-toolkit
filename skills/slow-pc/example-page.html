@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Why this PC is slow</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+table.facts th { width: 11rem; color: var(--soft); font-weight: 400; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. This PC and everything on it are made up.</p>
+<h1>4 likely reasons why this PC is slow</h1><p class="purpose">Biggest first. Click a line for what to do.</p>
+<table class="facts"><tbody>
+<tr><th>Processor now</th><td>71% busy, Contoso Core i5-8250U @ 1.60GHz</td></tr>
+<tr><th>Memory now</th><td>94% used, 0.5 GB free of 7.9 GB</td></tr>
+<tr><th>Drive C:</th><td>57 GB free of 237.9 GB</td></tr>
+<tr><th>Disks</th><td>SSD</td></tr>
+<tr><th>Last restart</th><td>6 Dec 2026, 19 days ago</td></tr>
+<tr><th>Startup apps</th><td>12</td></tr>
+<tr><th>Busiest now</th><td>MsMpEng 46%, msedge 9%, ms-teams 6%, OUTLOOK 2%, OneDrive 1%</td></tr>
+<tr><th>Most memory</th><td>msedge 3 GB, ms-teams 1.5 GB, OUTLOOK 0.5 GB, MsMpEng 0.3 GB, OneDrive 0.2 GB</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><details><summary><b>Memory is 94% used</b> <span>When memory runs out, Windows swaps to the disk, and everything crawls.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Close what isn&#39;t needed, starting from the top of the list below. Browser tabs add up fast.</li>
+<li>If it&#39;s always this full, the PC may need more memory. pc-info in this toolkit shows how much it has.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>msedge (Microsoft Edge) (23 copies)</b>: 3 GB of memory, 9% of the processor</li>
+<li><b>ms-teams (Microsoft Teams) (6 copies)</b>: 1.5 GB of memory, 6% of the processor</li>
+<li><b>OUTLOOK (Outlook)</b>: 0.5 GB of memory, 2% of the processor</li>
+<li><b>MsMpEng (Microsoft Defender Antivirus)</b>: 0.3 GB of memory, 46% of the processor</li>
+<li><b>OneDrive (OneDrive)</b>: 0.2 GB of memory, 1% of the processor</li>
+</ul>
+<p><a href="https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96" rel="noreferrer">Tips to improve PC performance</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>MsMpEng (Microsoft Defender Antivirus) is using 46% of the processor</b> <span>Everything else has to wait its turn.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>If it&#39;s something you know, like a browser or Teams, close it and open it again.</li>
+<li>If it&#39;s Windows Update, an antivirus scan or OneDrive syncing, it usually calms down on its own. Give it half an hour, or leave it on over lunch.</li>
+<li>If a name means nothing to you, search for it before ending it. Some belong to Windows.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>MsMpEng (Microsoft Defender Antivirus)</b>: 0.3 GB of memory, 46% of the processor</li>
+<li><b>msedge (Microsoft Edge) (23 copies)</b>: 3 GB of memory, 9% of the processor</li>
+<li><b>ms-teams (Microsoft Teams) (6 copies)</b>: 1.5 GB of memory, 6% of the processor</li>
+<li><b>OUTLOOK (Outlook)</b>: 0.5 GB of memory, 2% of the processor</li>
+<li><b>OneDrive (OneDrive)</b>: 0.2 GB of memory, 1% of the processor</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>It hasn&#39;t restarted for 19 days</b> <span>Programs leak memory over time, and a restart clears it.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Restart it. Use Restart, not Shut down: with Fast Startup on, Shut down doesn&#39;t fully restart Windows.</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>12 apps start with Windows</b> <span>Each one slows the start and keeps running in the background. The line at 10 is a rule of thumb.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Open Task Manager, Startup apps, and turn off the ones that don&#39;t need to start straight away. Turning off doesn&#39;t remove anything.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Adobe Updater</b>: starts from HKU\...\Run</li>
+<li><b>Discord</b>: starts from HKU\...\Run</li>
+<li><b>Dropbox</b>: starts from HKU\...\Run</li>
+<li><b>Grammarly</b>: starts from HKU\...\Run</li>
+<li><b>Logi Options</b>: starts from HKU\...\Run</li>
+<li><b>OneDrive</b>: starts from HKU\...\Run</li>
+<li><b>Printer Helper</b>: starts from HKU\...\Run</li>
+<li><b>Skype</b>: starts from HKU\...\Run</li>
+<li><b>Spotify</b>: starts from HKU\...\Run</li>
+<li><b>Steam</b>: starts from HKU\...\Run</li>
+<li><b>Teams</b>: starts from HKU\...\Run</li>
+<li><b>Zoom</b>: starts from HKU\...\Run</li>
+</ul>
+<p><a href="https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96" rel="noreferrer">Tips to improve PC performance</a> (Microsoft)</p>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>2</b> things look fine</summary><div class="more"><ul>
+<li>Drive C: has 57 GB free.</li>
+<li>The disks are SSDs.</li>
+</ul></div></details>
+<details><summary><b>0</b> things couldn't be checked, and 7 more this tool never looks at</summary><div class="more" id="unchecked">
+<h3>Look at these by hand</h3><ul>
+<li>Slowness that comes and goes. This is one snapshot, so run it while the PC is slow.</li>
+<li>The network, Wi-Fi and websites. Slow Teams calls or slow web pages are often those.</li>
+<li>Overheating, a failing disk or other hardware faults</li>
+<li>Malware. Run a full scan with your antivirus if nothing here explains it.</li>
+<li>Browser tabs and add-ons one by one. The browser&#39;s own task manager (Shift+Esc in Edge and Chrome) shows those.</li>
+<li>Drivers and BIOS. pc-info in this toolkit shows the BIOS date.</li>
+<li>Anything about the person who uses it</li>
+</ul></div></details>
+<details><summary>What was checked, on 25 December 2026, 16:29</summary><div class="more"><ul>
+<li>Every running program, twice, 3 seconds apart, for how much processor and memory each used. Copies of one program are added up.</li>
+<li>How busy the processor is, and how full the memory is, right now</li>
+<li>Free space on the Windows drive, and whether the disks are SSDs or hard disks</li>
+<li>When it last restarted, whether a restart is waiting, and the apps that start with Windows</li>
+</ul></div></details></div>
+<footer>Nothing was changed, this only reads. It names this PC and the programs on it, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>
