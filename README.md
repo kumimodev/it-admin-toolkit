@@ -193,10 +193,6 @@ Try it on a test tenant first, and get an okay before you run it at work. [The f
 
 If one gets something wrong, [open an issue](https://github.com/kumimodev/it-admin-toolkit/issues/new/choose) and say what you saw. Leave out names and tenant details, because issues are public. Ideas for new checks are welcome too, and [here's how to help](CONTRIBUTING.md).
 
-## Practise on something that isn't work
-
-[intune-home-lab](https://github.com/kumimodev/intune-home-lab) has seven short Intune puzzles. Give the fault finder the same clues and it gets five of the first six. The seventh is a device clean-up gone wrong, the kind quiet-devices warns about.
-
 I built this with help from Claude, and checked it against Microsoft's own pages.
 
 I write up what I build and break at [kumimo.dev](https://kumimo.dev). MIT licence, use it how you like.

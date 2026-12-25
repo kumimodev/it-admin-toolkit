@@ -12,6 +12,7 @@ Six more day-to-day scripts, for the tickets that come in every week.
 - **app-list:** "is it installed, and which version?" Every program in Settings, Apps with its version and date, or just one with `-Name`. It points out remote access tools (which scammers also use, as CISA warns), Office versions and classic Teams Microsoft no longer supports, what was installed or updated in the last 7 days, and programs installed twice in different versions. It never reads Win32_Product.
 - All six run for real on GitHub's own Windows machine on every change, like the other PC scripts, and join the *helpdesk* bundle.
 - The README now shows how to install the *helpdesk* bundle too. It was missing from the install lines.
+- The README no longer links to intune-home-lab, which is private now.
 
 ## 0.6.0, December 2026
 
