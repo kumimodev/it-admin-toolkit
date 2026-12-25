@@ -48,7 +48,8 @@
       "description": "Day-to-day checks for the PC in front of you: serial number, BIOS, health and more",
       "skills": [
         "./skills/pc-info",
-        "./skills/slow-pc"
+        "./skills/slow-pc",
+        "./skills/network-check"
       ]
     }
   ]

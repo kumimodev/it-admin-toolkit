@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Network check</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+table.facts th { width: 11rem; color: var(--soft); font-weight: 400; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. This PC and everything on it are made up.</p>
+<h1>3 problems found on this PC's network</h1><p class="purpose">Most basic first: fix the top one, then run it again. Click a line for what to do.</p>
+<table class="facts"><tbody>
+<tr><th>Connected by</th><td>Wi-Fi, 144 Mb/s</td></tr>
+<tr><th>Address</th><td>192.168.1.23, handed out by the network</td></tr>
+<tr><th>Router</th><td>192.168.1.1</td></tr>
+<tr><th>Name servers</th><td>192.168.1.1</td></tr>
+<tr><th>Wi-Fi signal</th><td>34%</td></tr>
+<tr><th>Proxy</th><td>proxy.contoso.local:8080 for this person</td></tr>
+<tr><th>Router answers</th><td>3 of 3 pings, 9 ms</td></tr>
+<tr><th>The internet, Windows&#39; own test</th><td>answers, 41 ms</td></tr>
+<tr><th>Microsoft 365 sign-in</th><td>answers, 63 ms</td></tr>
+<tr><th>Outlook and Exchange</th><td>No answer within 3 seconds</td></tr>
+<tr><th>Teams</th><td>answers, 412 ms</td></tr>
+<tr><th>Intune</th><td>answers, 88 ms</td></tr>
+<tr><th>Entra, for joining PCs</th><td>answers, 71 ms</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><details><summary><b>The hosts file sends outlook.office365.com to 10.20.0.15, which is likely why Outlook and Exchange can&#39;t be reached</b> <span>This line overrides the real address. Old tests and migrations leave these behind.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Open C:\Windows\System32\drivers\etc\hosts in Notepad, run as administrator, and put a # in front of the line. Ask first if you don&#39;t know why it&#39;s there.</li>
+<li>Then run ipconfig /flushdns and this check again.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>10.20.0.15  outlook.office365.com</b>: in the hosts file</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>The Wi-Fi signal is weak, 34%</b> <span>Calls break up and things time out. The line at 50% is a rule of thumb.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Move closer to the router, or out of the way of walls and metal.</li>
+<li>For calls, a cable is always better than Wi-Fi.</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>Teams answered slowly, in 412 ms</b> <span>Over 300 ms to open a connection feels sluggish. The line is a rule of thumb, and one slow answer can be a blip.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Run it again. If it&#39;s slow every time, check the Wi-Fi signal and any VPN.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Teams</b>: 412 ms</li>
+</ul>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>3</b> things look fine</summary><div class="more"><ul>
+<li>The router answers, in 9 ms.</li>
+<li>Names can be looked up.</li>
+<li>The PC has an address, 192.168.1.23.</li>
+</ul></div></details>
+<details><summary><b>0</b> things couldn't be checked, and 7 more this tool never looks at</summary><div class="more" id="unchecked">
+<h3>Look at these by hand</h3><ul>
+<li>Speed. It checks that things answer, not how fast a download is.</li>
+<li>Whether the proxy itself works. It tests direct connections, so behind a company proxy some may fail on purpose.</li>
+<li>Teams calls and video, which use other ports and UDP</li>
+<li>SharePoint and OneDrive, whose names are different for each company</li>
+<li>Certificates, and firewalls that let a connection open but then block what goes through it</li>
+<li>Other PCs, and the router&#39;s own settings</li>
+<li>Anything about the person who uses it</li>
+</ul></div></details>
+<details><summary>What was checked, on 25 December 2026, 16:34</summary><div class="more"><ul>
+<li>The network connections with an address, their router, name servers, and whether a VPN is on</li>
+<li>The Wi-Fi signal, from netsh wlan show interfaces</li>
+<li>The proxy for this person and for Windows, and the hosts file</li>
+<li>Three pings to the router</li>
+<li>6 places, each looked up by name and then opened and closed straight away: www.msftconnecttest.com, login.microsoftonline.com, outlook.office365.com and 3 more</li>
+</ul></div></details></div>
+<footer>Nothing was changed. It only looked things up and knocked on a few doors, sending no data. It names this PC's network addresses, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>
