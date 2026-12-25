@@ -63,11 +63,14 @@ Describe 'share-check' {
         (Get-Answer $pc).Unseen.Name | Should -Contain 'Saved'
     }
     It 'takes the server name from a share path' { Get-ServerName '\\fs01.contoso.local\sales\2026' | Should -Be 'fs01.contoso.local' }
-    It 'knocks on a closed port without hanging' {
+    It 'knocks on the port and gives up quickly' {
+        # Windows has port 445 open on itself, Mac and Linux usually don't, so only the timing is checked.
         $script:Wait = 1000
+        $watch = [System.Diagnostics.Stopwatch]::StartNew()
         $check = Test-Server 'localhost'
+        $watch.Elapsed.TotalSeconds | Should -BeLessThan 5
         $check.Found | Should -BeTrue
-        $check.Open | Should -BeFalse
+        $check.Open | Should -BeOfType [bool]
     }
 
     Context 'the page and the screen' {
