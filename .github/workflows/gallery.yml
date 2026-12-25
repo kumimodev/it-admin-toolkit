@@ -18,7 +18,7 @@ jobs:
         shell: pwsh
     steps:
       - uses: actions/checkout@v7
-      - name: Publish the eight scripts
+      - name: Publish the scripts
         env:
           KEY: ${{ secrets.PSGALLERY_API_KEY }}
         run: |
