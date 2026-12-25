@@ -340,6 +340,7 @@ function Get-Result {
             ) -Do @(
                 'Switch the record off first, and wait a while before you delete it. Microsoft''s own example switches off at 90 days and deletes at 120.'
                 'If Intune manages it, retire it there before you switch it off.'
+                $bitlocker
                 $autopilot
             ) -Link "$script:Learn/en-us/entra/identity/devices/manage-stale-devices" -LinkText 'Manage stale devices in Entra'
         }

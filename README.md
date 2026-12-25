@@ -127,7 +127,7 @@ If one gets something wrong, [open an issue](https://github.com/kumimodev/it-adm
 
 ## Practise on something that isn't work
 
-[intune-home-lab](https://github.com/kumimodev/intune-home-lab) has six short Intune puzzles. Give the fault finder the same clues and it gets five of them.
+[intune-home-lab](https://github.com/kumimodev/intune-home-lab) has seven short Intune puzzles. Give the fault finder the same clues and it gets five of the first six. The seventh is a device clean-up gone wrong, the kind quiet-devices warns about.
 
 I built this with help from Claude, and checked it against Microsoft's own pages.
 

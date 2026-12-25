@@ -68,9 +68,9 @@ footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
 <li>Intune&#39;s device clean-up rules can hide devices that haven&#39;t checked in for 30 to 270 days. They only tidy the list. They don&#39;t retire or wipe anything.</li>
 </ul>
 <h3>What I saw</h3><ul>
-<li><b>LT-0142</b>: Windows 10.0.26100.2894, company-owned. Last checked in 24 May 2026, 215 days ago. Used by oskar.lind@contoso.com.</li>
-<li><b>LT-0177</b>: Windows 10.0.22631.4602, company-owned. Last checked in 18 Sep 2026, 98 days ago. Used by chloe.dubois@contoso.com.</li>
-<li><b>Hana&#39;s iPhone</b>: iOS 18.6, personal. Last checked in 16 Aug 2026, 131 days ago. Used by hana.novak@contoso.com.</li>
+<li><b>LT-0142</b>: Windows 10.0.26100.2894, company-owned. Last checked in 25 May 2026, 215 days ago. Used by oskar.lind@contoso.com.</li>
+<li><b>LT-0177</b>: Windows 10.0.22631.4602, company-owned. Last checked in 19 Sep 2026, 98 days ago. Used by chloe.dubois@contoso.com.</li>
+<li><b>Hana&#39;s iPhone</b>: iOS 18.6, personal. Last checked in 17 Aug 2026, 131 days ago. Used by hana.novak@contoso.com.</li>
 </ul>
 <p><a href="https://learn.microsoft.com/en-us/intune/governance/configure-cleanup-rules" rel="noreferrer">Device clean-up rules in Intune</a> (Microsoft)</p>
 </div></details></li>
@@ -78,11 +78,12 @@ footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
 <h3>What to do</h3><ul>
 <li>Switch the record off first, and wait a while before you delete it. Microsoft&#39;s own example switches off at 90 days and deletes at 120.</li>
 <li>If Intune manages it, retire it there before you switch it off.</li>
+<li>Before you delete a Windows device, copy its BitLocker recovery key if anyone might need it. Deleting the device deletes the key, and there&#39;s no way to get it back.</li>
 <li>Don&#39;t delete Autopilot devices from Entra. They can&#39;t be set up again. Tidy those up in the Intune admin centre.</li>
 </ul>
 <h3>What I saw</h3><ul>
-<li><b>Old Galaxy Tab</b>: Android, registered, often a personal device. Last seen 19 Nov 2025, 401 days ago.</li>
-<li><b>RECEPTION-PC</b>: Windows, joined to on-site Active Directory and Entra. Last seen 17 Jul 2026, 161 days ago.</li>
+<li><b>Old Galaxy Tab</b>: Android, registered, often a personal device. Last seen 20 Nov 2025, 401 days ago.</li>
+<li><b>RECEPTION-PC</b>: Windows, joined to on-site Active Directory and Entra. Last seen 18 Jul 2026, 161 days ago.</li>
 </ul>
 <p><a href="https://learn.microsoft.com/en-us/entra/identity/devices/manage-stale-devices" rel="noreferrer">Manage stale devices in Entra</a> (Microsoft)</p>
 </div></details></li>
@@ -93,7 +94,7 @@ footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
 <li>Deleted devices can&#39;t be brought back, so check the list with whoever looks after the devices first.</li>
 </ul>
 <h3>What I saw</h3><ul>
-<li><b>LT-0099</b>: Switched off. Windows, joined to Entra. Last seen 9 Dec 2025, 381 days ago.</li>
+<li><b>LT-0099</b>: Switched off. Windows, joined to Entra. Last seen 10 Dec 2025, 381 days ago.</li>
 </ul>
 <p><a href="https://learn.microsoft.com/en-us/entra/identity/devices/manage-stale-devices" rel="noreferrer">Manage stale devices in Entra</a> (Microsoft)</p>
 </div></details></li>
@@ -117,8 +118,8 @@ footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
 <li>Whether policies landed on the devices that do check in. The intune-fault-finder in this toolkit helps there.</li>
 <li>Devices in other companies&#39; tenants</li>
 </ul></div></details>
-<details><summary>What was checked, on 25 December 2026, 07:59</summary><div class="more"><ul>
-<li>5 devices Intune manages, and when each last checked in. Anything before 25 Sep 2026 counts as quiet.</li>
+<details><summary>What was checked, on 25 December 2026, 08:08</summary><div class="more"><ul>
+<li>5 devices Intune manages, and when each last checked in. Anything before 26 Sep 2026 counts as quiet.</li>
 <li>8 device records in Entra, and roughly when each was last seen. Entra only updates that date every couple of weeks.</li>
 </ul></div></details></div>
 <footer>Nothing was changed, this only reads. It names devices and people, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
