@@ -1,4 +1,16 @@
 #requires -Version 5.1
+<#PSScriptInfo
+.VERSION 0.5.0
+.GUID ccfb7699-a133-5198-83b5-cbbdb495fa10
+.AUTHOR kumimo
+.COMPANYNAME kumimo.dev
+.COPYRIGHT MIT licence
+.TAGS Microsoft365 Entra AppRegistration Secrets Certificates ReadOnly PowerShell
+.LICENSEURI https://github.com/kumimodev/it-admin-toolkit/blob/main/LICENSE
+.PROJECTURI https://github.com/kumimodev/it-admin-toolkit
+.RELEASENOTES https://github.com/kumimodev/it-admin-toolkit/blob/main/CHANGELOG.md
+#>
+
 <#
 .SYNOPSIS
 Which app secrets and certificates in your Microsoft 365 run out soon, and who to tell.

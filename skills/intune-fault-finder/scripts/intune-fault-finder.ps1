@@ -1,4 +1,16 @@
 #requires -Version 5.1
+<#PSScriptInfo
+.VERSION 0.5.0
+.GUID 832f0d91-cc15-5d03-90d3-9258c4f9603e
+.AUTHOR kumimo
+.COMPANYNAME kumimo.dev
+.COPYRIGHT MIT licence
+.TAGS Intune Windows MDM Troubleshooting ReadOnly PowerShell
+.LICENSEURI https://github.com/kumimodev/it-admin-toolkit/blob/main/LICENSE
+.PROJECTURI https://github.com/kumimodev/it-admin-toolkit
+.RELEASENOTES https://github.com/kumimodev/it-admin-toolkit/blob/main/CHANGELOG.md
+#>
+
 <#
 .SYNOPSIS
 A policy or an app isn't landing on a Windows PC. This looks at the PC and says what to try first.

@@ -1,0 +1,33 @@
+name: gallery
+
+# Puts each script on the PowerShell Gallery when a release is published, so people can
+# Install-Script it. Needs a repository secret called PSGALLERY_API_KEY. Without it, this skips.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+      - name: Publish the eight scripts
+        env:
+          KEY: ${{ secrets.PSGALLERY_API_KEY }}
+        run: |
+          if (-not $env:KEY) { Write-Host 'No PSGALLERY_API_KEY secret yet, so nothing was published.'; exit 0 }
+          $ErrorActionPreference = 'Stop'
+          foreach ($file in Get-ChildItem ./skills/*/scripts/*.ps1) {
+              $info = Test-ScriptFileInfo -Path $file.FullName
+              $there = Find-Script -Name $info.Name -RequiredVersion $info.Version -Repository PSGallery -ErrorAction SilentlyContinue
+              if ($there) { Write-Host "$($info.Name) $($info.Version) is already on the Gallery"; continue }
+              Publish-Script -Path $file.FullName -NuGetApiKey $env:KEY -Repository PSGallery
+              Write-Host "Published $($info.Name) $($info.Version)"
+          }

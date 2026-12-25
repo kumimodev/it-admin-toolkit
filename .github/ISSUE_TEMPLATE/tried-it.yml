@@ -1,0 +1,51 @@
+name: I tried one on a real tenant
+description: It ran on a real Microsoft 365 tenant or a PC managed by Intune. Tell me how it went, good or bad.
+labels: [tried it]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. None of these has been tested on a real tenant by me yet, so this helps a lot.
+
+        **This is public.** Leave out names, tenant IDs, PC names and anything from work. Counts like "found 3 apps" are fine.
+  - type: dropdown
+    id: check
+    attributes:
+      label: Which check?
+      multiple: true
+      options: [leaver-check, intune-fault-finder, ai-app-access, app-secrets, unused-accounts, admin-sign-in, ownerless-groups, quiet-devices, check-all]
+    validations:
+      required: true
+  - type: dropdown
+    id: tenant
+    attributes:
+      label: What kind of tenant?
+      options: [A test or trial tenant, A small company, A bigger company, Rather not say]
+  - type: dropdown
+    id: licence
+    attributes:
+      label: Which licences does it have?
+      multiple: true
+      options: [Entra ID P1, Entra ID P2, Intune, Not sure]
+  - type: dropdown
+    id: powershell
+    attributes:
+      label: Which PowerShell?
+      options: [Windows PowerShell 5.1, PowerShell 7 on Windows, PowerShell 7 on Mac or Linux, Not sure]
+  - type: dropdown
+    id: result
+    attributes:
+      label: Did it run?
+      options:
+        - "Yes, and what it said was right"
+        - "Yes, but something it said was wrong"
+        - "It ran, but some parts couldn't be checked"
+        - "It didn't run"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything to add
+      description: What was wrong, what was missing, or what it printed on screen. The screen part has no names in it.
+      render: text

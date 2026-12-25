@@ -1,5 +1,12 @@
 # Change log
 
+## 0.5.0, December 2026
+
+- **Get-Help works now.** A line at the top of every script stopped PowerShell from finding its help, so `Get-Help .\app-secrets.ps1 -Full` showed nothing useful. Fixed, with a test for each script.
+- Each script now carries the details the PowerShell Gallery needs, and a workflow publishes them there with each release, once the Gallery key is set up.
+- A new issue form, "I tried one on a real tenant", for telling me how a check did, good or bad.
+- The "A check got it wrong" form lists all eight checks and check-all, not just the first three.
+
 ## 0.4.0, December 2026
 
 - **check-all.ps1:** runs the six tenant-wide checks one after another with one sign-in, and saves a front page that links to each page. The front page holds only counts and what to look at, no names. If one check fails, the others still run, and the front page says which didn't.

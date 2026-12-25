@@ -1,4 +1,16 @@
 #requires -Version 5.1
+<#PSScriptInfo
+.VERSION 0.5.0
+.GUID 686ca1c8-8a10-5cce-bf1e-f4610f9c9002
+.AUTHOR kumimo
+.COMPANYNAME kumimo.dev
+.COPYRIGHT MIT licence
+.TAGS Microsoft365 Teams Groups Governance ReadOnly PowerShell
+.LICENSEURI https://github.com/kumimodev/it-admin-toolkit/blob/main/LICENSE
+.PROJECTURI https://github.com/kumimodev/it-admin-toolkit
+.RELEASENOTES https://github.com/kumimodev/it-admin-toolkit/blob/main/CHANGELOG.md
+#>
+
 <#
 .SYNOPSIS
 Which Teams and groups in your Microsoft 365 have nobody looking after them.

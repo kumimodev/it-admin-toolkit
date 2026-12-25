@@ -1,4 +1,16 @@
 #requires -Version 5.1
+<#PSScriptInfo
+.VERSION 0.5.0
+.GUID 7033f337-bf46-5815-9e01-679b0ebe4784
+.AUTHOR kumimo
+.COMPANYNAME kumimo.dev
+.COPYRIGHT MIT licence
+.TAGS Microsoft365 Entra Offboarding Leaver ReadOnly PowerShell
+.LICENSEURI https://github.com/kumimodev/it-admin-toolkit/blob/main/LICENSE
+.PROJECTURI https://github.com/kumimodev/it-admin-toolkit
+.RELEASENOTES https://github.com/kumimodev/it-admin-toolkit/blob/main/CHANGELOG.md
+#>
+
 <#
 .SYNOPSIS
 Someone is leaving. This lists what to sort out before you disable their Microsoft 365 account.

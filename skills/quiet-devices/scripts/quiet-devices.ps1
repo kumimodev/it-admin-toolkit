@@ -1,4 +1,16 @@
 #requires -Version 5.1
+<#PSScriptInfo
+.VERSION 0.5.0
+.GUID 35ecc9cc-c4ca-56ce-989a-39219f64459b
+.AUTHOR kumimo
+.COMPANYNAME kumimo.dev
+.COPYRIGHT MIT licence
+.TAGS Intune Entra StaleDevices BitLocker ReadOnly PowerShell
+.LICENSEURI https://github.com/kumimodev/it-admin-toolkit/blob/main/LICENSE
+.PROJECTURI https://github.com/kumimodev/it-admin-toolkit
+.RELEASENOTES https://github.com/kumimodev/it-admin-toolkit/blob/main/CHANGELOG.md
+#>
+
 <#
 .SYNOPSIS
 Which PCs and phones have gone quiet: not checked in with Intune, or not seen by Entra, for 90 days.
