@@ -563,7 +563,7 @@ $doors = @($script:Doors) + @($Also | ForEach-Object {
         $part = $_ -split ':'
         @{ Name = "Yours: $($part[0])"; Host = $part[0]; Port = $(if ($part.Count -gt 1) { [int] $part[1] } else { 443 }) }
     })
-if (-not $Demo) { "Trying $(Get-Count $doors.Count 'place'). This takes a few seconds..." }
+if (-not $Demo -and -not $PassThru) { "Trying $(Get-Count $doors.Count 'place'). This takes a few seconds..." }
 $pc = if ($Demo) { Get-DemoFacts } else { Get-PcFacts -Doors $doors }
 $result = Get-Result -Pc $pc -Now $now
 [System.IO.File]::WriteAllText($OutFile, (ConvertTo-Page -Result $result -Now $now -Demo:$Demo), [System.Text.UTF8Encoding]::new($false))

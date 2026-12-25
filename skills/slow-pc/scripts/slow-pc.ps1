@@ -510,7 +510,7 @@ $OutFile = $PSCmdlet.GetUnresolvedProviderPathFromPSPath($OutFile)
 if ((Test-Path -LiteralPath $OutFile) -and -not $Force) { throw "$OutFile is already there. Pick another name, or add -Force to replace it." }
 if (-not (Test-Path -LiteralPath (Split-Path -Path $OutFile -Parent))) { throw "The folder for $OutFile doesn't exist." }
 
-if (-not $Demo) { "Watching the PC for $(Get-Count $Seconds 'second')..." }
+if (-not $Demo -and -not $PassThru) { "Watching the PC for $(Get-Count $Seconds 'second')..." }
 $pc = if ($Demo) { Get-DemoFacts -Now $now } else { Get-PcFacts -Seconds $Seconds }
 $result = Get-Result -Pc $pc -Now $now
 [System.IO.File]::WriteAllText($OutFile, (ConvertTo-Page -Result $result -Now $now -Demo:$Demo), [System.Text.UTF8Encoding]::new($false))

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Printer check</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+table.facts th { width: 11rem; color: var(--soft); font-weight: 400; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. This PC and everything on it are made up.</p>
+<h1>4 reasons this PC may not print</h1><p class="purpose">Most basic first. Click a line for what to do.</p>
+<table class="facts"><tbody>
+<tr><th>Print spooler</th><td>running, starts with Windows</td></tr>
+<tr><th>Default printer</th><td>Office MFP 2F. Windows changes it to the last one used.</td></tr>
+<tr><th>Office MFP 2F</th><td>network, Ready, 3 jobs waiting, no answer at 10.0.4.21</td></tr>
+<tr><th>Microsoft Print to PDF</th><td>saves a file, Ready</td></tr>
+<tr><th>Reception label printer</th><td>on this PC, Ready, says it is out of paper</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><details><summary><b>Office MFP 2F doesn&#39;t answer at 10.0.4.21</b> <span>Windows sends jobs there, and nobody picks them up.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Check the printer is on and not asleep, and its network cable or Wi-Fi is connected.</li>
+<li>Print a settings page from the printer&#39;s own menu and check its address is still the same. Printers often get a new address after a restart.</li>
+<li>If the address changed, ask your IT team to give the printer a fixed one, then update the port on this PC.</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>3 print jobs stuck on Office MFP 2F, the oldest from 47 minutes ago</b> <span>One stuck job blocks every job behind it.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Open the printer&#39;s queue (Printers and scanners, the printer, Open print queue) and cancel the top job.</li>
+<li>If it won&#39;t go away, an administrator can stop the Print Spooler service, empty C:\Windows\System32\spool\PRINTERS, and start it again.</li>
+<li>Fix whatever else this page finds for that printer first, or the jobs will just get stuck again.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Job 14</b>: Error, 3 pages</li>
+<li><b>Job 15</b>: waiting, 1 pages</li>
+<li><b>Job 16</b>: waiting, 12 pages</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>Reception label printer is out of paper</b> <span>It won&#39;t print until someone sorts it out at the printer.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Go to the printer and look at its screen. It usually says what to do.</li>
+</ul>
+</div></details></li>
+<li><details><summary><b>4 print errors in the last 7 days</b> <span>These come from Windows&#39; own print log. Repeated ones often point to a bad driver.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Open Event Viewer, Applications and Services Logs, Microsoft, Windows, PrintService, Admin, to read them.</li>
+<li>Search for the event number with the printer&#39;s make. A driver update from the maker often fixes repeated ones.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Event 372</b>: 4 times</li>
+</ul>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>1</b> thing looks fine</summary><div class="more"><ul>
+<li>The print spooler is running.</li>
+</ul></div></details>
+<details><summary><b>0</b> things couldn't be checked, and 7 more this tool never looks at</summary><div class="more" id="unchecked">
+<h3>Look at these by hand</h3><ul>
+<li>The printer&#39;s own screen and settings, beyond what it tells Windows. Many printers tell Windows very little.</li>
+<li>Print servers, and print queues managed by Universal Print or Intune</li>
+<li>Drivers: whether the right or newest one is installed</li>
+<li>Printers that aren&#39;t installed on this PC yet</li>
+<li>Document names and who sent each job. It never reads them.</li>
+<li>Paper, toner and jams on printers that don&#39;t report them</li>
+<li>Anything about the person who uses it</li>
+</ul></div></details>
+<details><summary>What was checked, on 25 December 2026, 16:38</summary><div class="more"><ul>
+<li>The Print Spooler service</li>
+<li>Every printer Windows knows, whether it&#39;s the default, and what it and the printer report</li>
+<li>The jobs in each queue: their number, status, age and page count. Never the document name or who sent it.</li>
+<li>Whether each network printer answers at its address, or its print server answers, by opening a connection and closing it straight away</li>
+<li>Errors in Windows&#39; print log in the last 7 days, by event number</li>
+<li>Whether Windows changes the default printer by itself</li>
+</ul></div></details></div>
+<footer>Nothing was changed. It only read, and knocked on network printers without sending anything. It names this PC's printers, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>

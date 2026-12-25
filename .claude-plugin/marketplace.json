@@ -45,11 +45,12 @@
       "source": "./",
       "strict": false,
       "category": "helpdesk",
-      "description": "Day-to-day checks for the PC in front of you: serial number, BIOS, health and more",
+      "description": "Day-to-day checks for the PC in front of you: serial number and health, slowness, network and printing",
       "skills": [
         "./skills/pc-info",
         "./skills/slow-pc",
-        "./skills/network-check"
+        "./skills/network-check",
+        "./skills/printer-check"
       ]
     }
   ]

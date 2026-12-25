@@ -24,11 +24,12 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 | The ticket needs the serial number, or someone asks "can it run Windows 11?" | [pc-info](skills/pc-info) | Serial number, model, BIOS, Windows, disk, battery and security on one page, and what's worth fixing |
 | "My PC is so slow" | [slow-pc](skills/slow-pc) | What's eating the memory and the processor right now, and the likely reasons, biggest first |
 | "The internet is down" or "Teams won't connect" | [network-check](skills/network-check) | Where it breaks, step by step: the connection, the router, DNS, then Microsoft 365, Teams and Intune |
+| "It won't print" | [printer-check](skills/printer-check) | The spooler, stuck jobs, printers that are offline, paused or don't answer, and what the printer itself reports |
 
 ![A one-page list of 8 things to do before a made-up leaver called Sam goes](docs/leaver-check.png)
 
 <details>
-<summary><b>See what the other ten give you</b></summary>
+<summary><b>See what the other eleven give you</b></summary>
 
 ![A made-up PC with 7 things to look at, starting with a restart and a setting that won't work on Windows Pro](docs/intune-fault-finder.png)
 
@@ -49,6 +50,8 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 ![A made-up slow laptop: memory 94% used, the antivirus busy, and 4 likely reasons](docs/slow-pc.png)
 
 ![A made-up laptop where Outlook can't connect, because of an old line in the hosts file](docs/network-check.png)
+
+![A made-up office PC with 3 print jobs stuck behind a printer that moved to a new address](docs/printer-check.png)
 
 </details>
 
@@ -94,6 +97,7 @@ powershell -ExecutionPolicy Bypass -File .\quiet-devices.ps1
 powershell -ExecutionPolicy Bypass -File .\pc-info.ps1
 powershell -ExecutionPolicy Bypass -File .\slow-pc.ps1
 powershell -ExecutionPolicy Bypass -File .\network-check.ps1
+powershell -ExecutionPolicy Bypass -File .\printer-check.ps1
 ```
 
 The ones that look at your tenant sign in, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder and the day-to-day ones need nothing, you just run them on the PC. Add `-Demo` to any of them to try it on made-up data first.
@@ -118,7 +122,7 @@ Install the skill, then say something like *"Sam is leaving on Friday"* or *"Why
 
 It has to be an AI app that runs on your own PC. A web chat can't reach your tenant.
 
-**Claude Code:** pick the bundles you want. *people* has leaver-check, unused-accounts and ownerless-groups, *intune* has the fault finder and quiet-devices, *security* has ai-app-access, app-secrets and admin-sign-in, and *helpdesk* has pc-info, slow-pc and network-check.
+**Claude Code:** pick the bundles you want. *people* has leaver-check, unused-accounts and ownerless-groups, *intune* has the fault finder and quiet-devices, *security* has ai-app-access, app-secrets and admin-sign-in, and *helpdesk* has pc-info, slow-pc, network-check and printer-check.
 
 ```
 /plugin marketplace add kumimodev/it-admin-toolkit
@@ -138,13 +142,13 @@ Saying "read-only" is easy, so here's how it's kept true:
 - A test reads each script without running it, and fails the build on any command that isn't on a short allowed list. So `Update-MgUser`, `Remove-...`, a `PATCH`, a registry write or a web download can't slip in. A new command has to be added to the list on purpose, where it shows up in review. [The list is here](tests/ReadOnlyGuard.ps1).
 - The one thing a script writes is its own page, in the folder you run it from. It won't replace a page that's already there unless you add `-Force`.
 - The page holds no scripts and loads nothing from the internet.
-- network-check is the one that goes out on the network, because that's its job. It looks up a few Microsoft names, opens a connection to each and closes it straight away, and pings the router. It sends no data, and a test checks there's only one place in it that opens a connection.
+- network-check and printer-check go out on the network, because that's their job. network-check looks up a few Microsoft names, opens a connection to each and closes it straight away, and pings the router. printer-check does the same to each network printer. Neither sends any data.
 
 ## What your AI gets to see
 
 On a real tenant check, the screen shows counts and what to do. The names of people, apps and PCs it finds only go into the page saved on your PC.
 
-The day-to-day ones are different, because the details are the point: pc-info shows the PC's name and serial number, slow-pc shows program names, and network-check shows the PC's network addresses. They never read who is signed in.
+The day-to-day ones are different, because the details are the point: pc-info shows the PC's name and serial number, slow-pc shows program names, network-check shows the PC's network addresses, and printer-check shows printer names. They never read who is signed in, and printer-check never reads document names.
 
 **If you let the AI open that page, those names go to the company behind it.** So does any name you type in the chat. Check your work is fine with that first.
 
@@ -152,8 +156,8 @@ The day-to-day ones are different, because the details are the point: pc-info sh
 
 This is a first version, so please read this bit.
 
-- **Tested:** all eleven, and check-all, with made-up data, by 365 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All eleven demos and check-all run on GitHub's Windows machines in both versions. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
-- **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, pc-info, slow-pc and network-check on a real Windows PC (only their demos ran so far, plus the program sampling and the connection test on Linux), and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again. If you try one on a test tenant, [tell me how it went](https://github.com/kumimodev/it-admin-toolkit/issues/new?template=tried-it.yml), good or bad.
+- **Tested:** all twelve, and check-all, with made-up data, by 394 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All twelve demos and check-all run on GitHub's Windows machines in both versions. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
+- **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, printer-check on a real PC with printers, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again. If you try one on a test tenant, [tell me how it went](https://github.com/kumimodev/it-admin-toolkit/issues/new?template=tried-it.yml), good or bad.
 
 Try it on a test tenant first, and get an okay before you run it at work. [The full table is here](SOURCES.md#what-has-been-tested), with every Microsoft page the scripts are built on.
 

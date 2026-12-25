@@ -49,7 +49,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $out = Join-Path ([IO.Path]::GetTempPath()) 'demo-pages'
           New-Item -ItemType Directory -Path $out -Force | Out-Null
-          foreach ($name in 'leaver-check', 'intune-fault-finder', 'ai-app-access', 'app-secrets', 'unused-accounts', 'admin-sign-in', 'ownerless-groups', 'quiet-devices', 'pc-info', 'slow-pc', 'network-check') {
+          foreach ($name in 'leaver-check', 'intune-fault-finder', 'ai-app-access', 'app-secrets', 'unused-accounts', 'admin-sign-in', 'ownerless-groups', 'quiet-devices', 'pc-info', 'slow-pc', 'network-check', 'printer-check') {
               $page = Join-Path $out "$name.html"
               & "./skills/$name/scripts/$name.ps1" -Demo -OutFile $page -Force
               if (-not (Test-Path $page)) { throw "$name saved no page" }
@@ -65,12 +65,15 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $out = Join-Path ([IO.Path]::GetTempPath()) 'real-pages'
           New-Item -ItemType Directory -Path $out -Force | Out-Null
-          foreach ($name in 'pc-info', 'slow-pc', 'network-check') {
+          foreach ($name in 'pc-info', 'slow-pc', 'network-check', 'printer-check') {
               $page = Join-Path $out "$name.html"
               $result = & "./skills/$name/scripts/$name.ps1" -OutFile $page -PassThru
+              if (@($result).Count -ne 1) { throw "$name -PassThru should hand back one object, not $(@($result).Count)" }
               if (-not (Test-Path $page)) { throw "$name saved no page" }
               if (-not @($result.Facts).Count) { throw "$name read nothing from this PC" }
               Write-Host "$name ran for real: $(@($result.Facts).Count) facts, $(@($result.Findings).Count) findings, $(@($result.Unseen).Count) couldn't be checked"
+              foreach ($item in $result.Facts) { Write-Host "  fact: $($item.Name) = $($item.Note)" }
+              foreach ($item in $result.Findings) { Write-Host "  finding: $($item.Text)" }
               foreach ($item in $result.Unseen) { Write-Host "  couldn't check $($item.Name): $($item.Note)" }
           }
 
