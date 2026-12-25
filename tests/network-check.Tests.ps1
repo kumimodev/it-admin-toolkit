@@ -48,6 +48,11 @@ Describe 'network-check' {
     It 'says when there is no connection at all' {
         (Get-Answer (New-Pc @{ Connections = (New-Part @()); Doors = (Set-Door -Shut '*' -NotFound) })).Findings[0].Text | Should -Be 'This PC isn''t connected to any network'
     }
+    It 'never says there is no connection when things answer' {
+        $result = Get-Answer (New-Pc @{ Connections = (New-Part @()) })
+        $result.Findings | Should -BeNullOrEmpty
+        $result.Unseen.Name | Should -Contain 'Connections'
+    }
     It 'spots a 169.254 address' {
         (Get-Answer (New-Pc @{ Connections = (New-Part @(New-Connection -Address '169.254.10.2' -Gateway $null)); Doors = (Set-Door -Shut '*' -NotFound) })).Findings[0].Text | Should -BeLike 'The PC gave itself the address 169.254.10.2*'
     }
@@ -107,6 +112,8 @@ Describe 'network-check' {
         @{ Text = 'Ethernet Realtek PCIe GbE'; Want = 'Wired' }
         @{ Text = 'Local Area Connection PANGP Virtual Ethernet Adapter'; Want = 'VPN' }
         @{ Text = 'vEthernet (Default Switch) Hyper-V Virtual Ethernet Adapter'; Want = 'Virtual' }
+        @{ Text = 'Ethernet Microsoft Hyper-V Network Adapter'; Want = 'Wired' }
+        @{ Text = 'Ethernet0 vmxnet3 Ethernet Adapter'; Want = 'Wired' }
     ) { Get-ConnectionKind $Text | Should -Be $Want }
 
     Context 'knocking on doors, on this machine only' {

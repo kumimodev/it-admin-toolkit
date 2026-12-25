@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>User lookup</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+table.facts th { width: 11rem; color: var(--soft); font-weight: 400; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. This person and everything about them are made up.</p>
+<h1>2 things worth fixing for this person</h1><p class="purpose">Most likely first. Click a line for what to do.</p>
+<table class="facts"><tbody>
+<tr><th>Name</th><td>Lena Fischer, lena.fischer@contoso.com</td></tr>
+<tr><th>Job</th><td>Account Manager, Sales</td></tr>
+<tr><th>Manager</th><td>Tobias Wagner</td></tr>
+<tr><th>Group names</th><td>All Staff, Licence - Visio, Sales DACH</td></tr>
+<tr><th>Device: LT-0388</th><td>Windows, last seen 3 days ago</td></tr>
+<tr><th>Device: Lena&#39;s iPhone</th><td>iOS, last seen 1 day ago</td></tr>
+<tr><th>Account</th><td>switched on, a member, cloud only</td></tr>
+<tr><th>Created</th><td>25 Mar 2025</td></tr>
+<tr><th>Password last changed</th><td>24 Dec 2026, 1 day ago</td></tr>
+<tr><th>Last sign-in</th><td>22 Dec 2026, 3 days ago</td></tr>
+<tr><th>Licences</th><td>Microsoft 365 Business Premium</td></tr>
+<tr><th>Second step</th><td>a text or call to a mobile</td></tr>
+<tr><th>Default second step</th><td>a text message</td></tr>
+<tr><th>Recent sign-ins</th><td>of the last 7: 2 worked, 4 failed, 1 asked for a second step or more</td></tr>
+<tr><th>Groups</th><td>3</td></tr>
+<tr><th>Admin roles</th><td>none</td></tr>
+<tr><th>Devices</th><td>2</td></tr>
+</tbody></table>
+<ol class="steps">
+<li><details><summary><b>4 of the last 7 sign-ins failed. The latest: locked after too many wrong tries</b> <span>Error 50053, today.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Smart lockout lasts a minute at first, and longer each time. They can get back in with self-service password reset, or an admin can unlock it by resetting the password. If they didn&#39;t make the tries, someone else may be guessing.</li>
+<li>The password changed 1 day ago. A phone or app still trying the old one is a common cause of this: sign out and back in on each of their devices, starting with the phone.</li>
+<li>Entra&#39;s sign-in logs show more about each one, like the device and which policy applied.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>25 Dec 00:00 UTC, Microsoft Teams</b>: locked after too many wrong tries, error 50053</li>
+<li><b>25 Dec 00:00 UTC, Microsoft Teams</b>: wrong user name or password, error 50126</li>
+<li><b>25 Dec 00:00 UTC, Microsoft Teams</b>: wrong user name or password, error 50126</li>
+<li><b>25 Dec 00:00 UTC, Outlook</b>: wrong user name or password, error 50126</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes" rel="noreferrer">Sign-in error codes</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>The Visio Plan 2 licence couldn&#39;t be given: there are no licences left to give</b> <span>It comes from a group, so it&#39;s retried when the problem is fixed.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Fix the reason above, like buying more licences or setting their usage location.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses" rel="noreferrer">Fix licence errors</a> (Microsoft)</p>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>2</b> things look fine</summary><div class="more"><ul>
+<li>They can do the second step with a text or call to a mobile.</li>
+<li>They signed in 3 days ago.</li>
+</ul></div></details>
+<details><summary><b>0</b> things couldn't be checked, and 7 more this tool never looks at</summary><div class="more" id="unchecked">
+<h3>Look at these by hand</h3><ul>
+<li>The mailbox: its size, forwarding rules, and who else can open it. Those are in the Exchange admin centre.</li>
+<li>Which Conditional Access policies apply to this person. A failed sign-in shows the policy in Entra&#39;s sign-in logs.</li>
+<li>OneDrive, SharePoint and Teams, beyond the groups they&#39;re in</li>
+<li>Intune details of their devices, like compliance. intune-fault-finder in this toolkit looks at one PC.</li>
+<li>Risky sign-ins and Identity Protection, which need Entra ID P2</li>
+<li>Where they signed in from. Microsoft sends it with each sign-in, and this script leaves it out.</li>
+<li>On-site Active Directory, for accounts synced from there</li>
+</ul></div></details>
+<details><summary>What was checked, on 25 December 2026, 16:47</summary><div class="more"><ul>
+<li>The account: switched on or off, guest or member, synced or cloud only, password date, licences and licence errors</li>
+<li>Their last sign-in date, and their last ten sign-ins with the error code of any that failed. Where they signed in from is left out.</li>
+<li>How they can do the second sign-in step, from Microsoft&#39;s registration report</li>
+<li>Their groups, admin roles, manager and devices</li>
+</ul></div></details></div>
+<footer>Nothing was changed, this only reads. It names this person, their manager, groups and devices, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>

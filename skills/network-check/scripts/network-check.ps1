@@ -111,7 +111,8 @@ function Read-Part {
 function Get-ConnectionKind {
     param([string] $Text)
     if ($Text -match 'VPN|TAP-|WireGuard|AnyConnect|GlobalProtect|Fortinet|Pulse Secure|Zscaler|PANGP|OpenVPN|Tailscale') { 'VPN' }
-    elseif ($Text -match 'Hyper-V|vEthernet|VMware|VirtualBox|Loopback|WSL|Docker') { 'Virtual' }
+    # Only the PC's own virtual switches. A virtual machine's real card says Hyper-V or VMware too, and counts as wired.
+    elseif ($Text -match 'vEthernet|Hyper-V Virtual Ethernet|VMware Virtual Ethernet|VirtualBox Host-Only|Loopback|WSL|Docker|Bluetooth') { 'Virtual' }
     elseif ($Text -match 'Wi-?Fi|Wireless|WLAN|802\.11') { 'Wi-Fi' }
     else { 'Wired' }
 }
@@ -268,7 +269,11 @@ function Get-Result {
     # ---- Where it breaks, most basic first ----
     $blamed = @($shut | Where-Object { $door = $_; @($hosts | Where-Object { ($_ -split '\s+') -contains $door.Host }).Count })
     $unexplained = @($shut | Where-Object { $blamed -notcontains $_ })
-    if (-not $withAddress.Count -and $Pc.Connections.Ok) {
+    $anyOpen = @($doors | Where-Object { $_.Open }).Count -gt 0
+    if (-not $withAddress.Count -and $Pc.Connections.Ok -and $anyOpen) {
+        $unseen.Add((New-Note 'Connections' 'No connection with an address was found, yet the internet answers. Windows may be using one this script doesn''t recognise.'))
+    }
+    elseif (-not $withAddress.Count -and $Pc.Connections.Ok) {
         $findings.Add((New-Finding -Rank 10 -Text 'This PC isn''t connected to any network' -Why 'Nothing else can work until it is.' -Do @(
                     'Check Wi-Fi is on and flight mode is off: click the network icon by the clock.'
                     'On a cable, check both ends are pushed in and the little light on the port is on. Try another cable or port.'

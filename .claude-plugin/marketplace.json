@@ -45,12 +45,13 @@
       "source": "./",
       "strict": false,
       "category": "helpdesk",
-      "description": "Day-to-day checks for the PC in front of you: serial number and health, slowness, network and printing",
+      "description": "Day-to-day help desk checks: a PC's serial number and health, slowness, network, printing, and one person's account and sign-ins",
       "skills": [
         "./skills/pc-info",
         "./skills/slow-pc",
         "./skills/network-check",
-        "./skills/printer-check"
+        "./skills/printer-check",
+        "./skills/user-lookup"
       ]
     }
   ]

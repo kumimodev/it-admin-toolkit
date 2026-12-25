@@ -49,7 +49,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $out = Join-Path ([IO.Path]::GetTempPath()) 'demo-pages'
           New-Item -ItemType Directory -Path $out -Force | Out-Null
-          foreach ($name in 'leaver-check', 'intune-fault-finder', 'ai-app-access', 'app-secrets', 'unused-accounts', 'admin-sign-in', 'ownerless-groups', 'quiet-devices', 'pc-info', 'slow-pc', 'network-check', 'printer-check') {
+          foreach ($name in 'leaver-check', 'intune-fault-finder', 'ai-app-access', 'app-secrets', 'unused-accounts', 'admin-sign-in', 'ownerless-groups', 'quiet-devices', 'pc-info', 'slow-pc', 'network-check', 'printer-check', 'user-lookup') {
               $page = Join-Path $out "$name.html"
               & "./skills/$name/scripts/$name.ps1" -Demo -OutFile $page -Force
               if (-not (Test-Path $page)) { throw "$name saved no page" }
@@ -75,6 +75,8 @@ jobs:
               foreach ($item in $result.Facts) { Write-Host "  fact: $($item.Name) = $($item.Note)" }
               foreach ($item in $result.Findings) { Write-Host "  finding: $($item.Text)" }
               foreach ($item in $result.Unseen) { Write-Host "  couldn't check $($item.Name): $($item.Note)" }
+              # This machine is online, so network-check must find its connection.
+              if ($name -eq 'network-check' -and -not @($result.Facts | Where-Object { $_.Name -eq 'Connected by' }).Count) { throw 'network-check missed the connection on an online machine' }
           }
 
       - name: Run the exact command from the README, in a new Windows PowerShell

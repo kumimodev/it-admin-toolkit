@@ -10,7 +10,7 @@ body:
     id: check
     attributes:
       label: Which check?
-      options: [leaver-check, intune-fault-finder, ai-app-access, app-secrets, unused-accounts, admin-sign-in, ownerless-groups, quiet-devices, pc-info, slow-pc, network-check, printer-check, check-all]
+      options: [leaver-check, intune-fault-finder, ai-app-access, app-secrets, unused-accounts, admin-sign-in, ownerless-groups, quiet-devices, pc-info, slow-pc, network-check, printer-check, user-lookup, check-all]
     validations:
       required: true
   - type: textarea
