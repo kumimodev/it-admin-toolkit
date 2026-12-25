@@ -1,5 +1,11 @@
 # Change log
 
+## 0.4.0, December 2026
+
+- **check-all.ps1:** runs the six tenant-wide checks one after another with one sign-in, and saves a front page that links to each page. The front page holds only counts and what to look at, no names. If one check fails, the others still run, and the front page says which didn't.
+- An animated demo of it at the top of the README.
+- 258 automatic tests, up from 248.
+
 ## 0.3.0, December 2026
 
 Two more checks, both read-only, each with a demo and its own tests.

@@ -55,6 +55,8 @@ jobs:
               if (-not (Test-Path $page)) { throw "$name saved no page" }
               Write-Host "$name demo saved its page"
           }
+          ./check-all.ps1 -Demo -Folder (Join-Path $out 'all')
+          if (-not (Test-Path (Join-Path $out 'all/index.html'))) { throw 'check-all saved no front page' }
 
       - name: Run the exact command from the README, in a new Windows PowerShell
         if: runner.os == 'Windows'
@@ -63,6 +65,9 @@ jobs:
           powershell -ExecutionPolicy Bypass -File .\skills\leaver-check\scripts\leaver-check.ps1 -Demo
           if errorlevel 1 exit /b 1
           dir leaver-check-*.html
+          powershell -ExecutionPolicy Bypass -File .\check-all.ps1 -Demo -Folder all-demo
+          if errorlevel 1 exit /b 1
+          dir all-demo\index.html
 
   lint:
     name: Script analyser
@@ -76,6 +81,6 @@ jobs:
         run: |
           Set-PSRepository PSGallery -InstallationPolicy Trusted
           Install-Module PSScriptAnalyzer -Scope CurrentUser -Force
-          $found = Invoke-ScriptAnalyzer -Path ./skills -Recurse -Severity Error
+          $found = @(Invoke-ScriptAnalyzer -Path ./skills -Recurse -Severity Error) + @(Invoke-ScriptAnalyzer -Path ./check-all.ps1 -Severity Error)
           $found | Format-Table -AutoSize | Out-String -Width 200
           if ($found) { throw "The script analyser found $(@($found).Count) errors" }

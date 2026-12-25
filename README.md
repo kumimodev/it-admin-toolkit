@@ -50,6 +50,18 @@ Windows blocks downloaded scripts by default. The `Bypass` part lets this one ru
 
 It saves a page, and that's the picture above.
 
+## Or run six at once
+
+`check-all.ps1` runs the six checks that look at the whole tenant, one after another, with one sign-in. Each saves its own page, and you get a front page that links to them all.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\check-all.ps1 -Demo
+```
+
+![The demo of check-all: six checks run one after another, then a front page with 25 things to look at](docs/check-all.gif)
+
+Leave out `-Demo` for your own tenant. It signs in once with every read permission the six need between them, listed in the table below. The leaver check and the fault finder aren't in it: one needs a name, the other runs on the PC with the problem.
+
 ## Use it by hand
 
 Open a folder, read the script, copy it, run it. Each script is one file that stands on its own.
@@ -118,7 +130,7 @@ On a real check, the screen shows counts and what to do. The names of people, ap
 
 This is a first version, so please read this bit.
 
-- **Tested:** all eight with made-up data, by 248 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All eight demos run on GitHub's Windows machines in both versions. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
+- **Tested:** all eight, and check-all, with made-up data, by 258 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All eight demos and check-all run on GitHub's Windows machines in both versions. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
 - **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again.
 
 Try it on a test tenant first, and get an okay before you run it at work. [The full table is here](SOURCES.md#what-has-been-tested), with every Microsoft page the scripts are built on.

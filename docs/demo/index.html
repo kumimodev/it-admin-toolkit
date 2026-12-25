@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Tenant check</title><style>
+:root { color-scheme: light dark; --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b; }
+@media (prefers-color-scheme: dark) { :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; }
+h2 { font-size: 1.1rem; margin: 0; }
+a { color: var(--link); }
+.demo, .about, .rest, footer { color: var(--soft); font-size: .9rem; }
+.demo { margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin: .4rem 0 0; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: .5rem; padding: .9rem 1rem; margin-top: 1rem; }
+.about { margin: .2rem 0 0; }
+.num { color: var(--tone); font-weight: 400; font-size: .95rem; margin-left: .35rem; }
+ol { margin: .6rem 0 0; padding-left: 1.4rem; }
+.rest { margin: .6rem 0 0; }
+footer { margin-top: 1.25rem; }
+</style></head><body><main>
+<p class="demo">Demo. The company and everything here are made up.</p>
+<h1>25 things to look at, across 6 checks</h1>
+<p class="purpose">Each check has its own page with the names and what to do. Start with the first line of each.</p>
+<section class="card">
+<h2><a href="admin-sign-in.html">admin-sign-in</a> <span class="num">5 things</span></h2><p class="about">How your admins sign in, and how many Global Administrators you have</p>
+<ol>
+<li>1 admin has no second sign-in step set up</li>
+<li>1 admin can only use a text, call or email as the second step</li>
+<li>3 admins have no phishing-resistant way to sign in</li>
+<li>1 admin account comes from your on-site Active Directory</li>
+<li>1 switched-off account still holds admin roles</li>
+</ol>
+<p class="rest">2 things looked fine. <a href="admin-sign-in.html">Open the page</a></p>
+</section>
+<section class="card">
+<h2><a href="app-secrets.html">app-secrets</a> <span class="num">4 things</span></h2><p class="about">App secrets and single sign-on certificates that run out soon</p>
+<ol>
+<li>2 apps will stop working within 30 days, when their last secret or certificate runs out</li>
+<li>1 single sign-on certificate runs out within 90 days</li>
+<li>1 app runs out in the next 90 days</li>
+<li>1 app has only run-out secrets and certificates</li>
+</ol>
+<p class="rest">4 things looked fine. <a href="app-secrets.html">Open the page</a></p>
+</section>
+<section class="card">
+<h2><a href="ai-app-access.html">ai-app-access</a> <span class="num">5 things</span></h2><p class="about">AI apps that can reach company data, and who let them in</p>
+<ol>
+<li>1 AI app can reach everyone&#39;s data, with nobody signed in</li>
+<li>1 AI app was let in by an admin for everyone</li>
+<li>2 AI apps were let in by 3 people for themselves</li>
+<li>Anyone here can let a new app into their own mail</li>
+<li>2 other outside apps can reach the same data, 1 of them everyone&#39;s with nobody signed in</li>
+</ol>
+<p class="rest">3 things looked fine. <a href="ai-app-access.html">Open the page</a></p>
+</section>
+<section class="card">
+<h2><a href="unused-accounts.html">unused-accounts</a> <span class="num">4 things</span></h2><p class="about">Accounts nobody has used in 90 days, and the licences they hold</p>
+<ol>
+<li>2 accounts nobody has used in 90 days still hold 3 licences</li>
+<li>1 switched-off account still holds licences</li>
+<li>1 account nobody has used in 90 days is still switched on</li>
+<li>1 guest hasn&#39;t signed in for 90 days</li>
+</ol>
+<p class="rest">3 things looked fine. <a href="unused-accounts.html">Open the page</a></p>
+</section>
+<section class="card">
+<h2><a href="ownerless-groups.html">ownerless-groups</a> <span class="num">4 things</span></h2><p class="about">Teams and groups with nobody looking after them</p>
+<ol>
+<li>1 team and 1 Microsoft 365 group have no owner</li>
+<li>1 team only has owners who are switched off</li>
+<li>1 team hangs on one owner</li>
+<li>1 security group has no owner</li>
+</ol>
+<p class="rest">1 thing looked fine. <a href="ownerless-groups.html">Open the page</a></p>
+</section>
+<section class="card">
+<h2><a href="quiet-devices.html">quiet-devices</a> <span class="num">3 things</span></h2><p class="about">Devices that stopped checking in, and old records in Entra</p>
+<ol>
+<li>3 devices haven&#39;t checked in with Intune for 90 days, 2 of them company-owned</li>
+<li>2 device records in Entra haven&#39;t been seen for 90 days, but are still switched on</li>
+<li>1 switched-off device record hasn&#39;t been seen for 180 days</li>
+</ol>
+<p class="rest">3 things looked fine, 1 thing couldn&#39;t be checked. <a href="quiet-devices.html">Open the page</a></p>
+</section>
+<footer>Checked on 25 December 2026, 09:19. Nothing was changed, this only reads. The pages it links to name people, so keep the folder private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teams and groups with no owner</title>
+<style>:root {
+  color-scheme: light dark;
+  --page: #f6f7f5; --card: #ffffff; --ink: #1b2320; --soft: #56625c; --line: #dbe0dc; --tone: #b3431e; --link: #1f5f8b;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #131816; --card: #1c2320; --ink: #e8ece9; --soft: #a3aea8; --line: #323b37; --tone: #f0906b; --link: #8dbbe6; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, "Segoe UI", sans-serif; }
+main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1.25rem 2.5rem; }
+h1 { font-size: clamp(1.45rem, 4vw, 1.9rem); line-height: 1.2; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+h3 { font-size: 1rem; margin: 1rem 0 0; overflow-wrap: anywhere; }
+p { margin: .3rem 0 0; overflow-wrap: anywhere; }
+a { color: var(--link); }
+.demo { color: var(--soft); font-size: .9rem; margin: 0 0 .5rem; }
+.purpose { font-size: 1.05rem; margin-top: .4rem; }
+.alert { border-left: 4px solid var(--tone); background: var(--card); padding: .5rem .85rem; margin-top: .75rem; }
+
+summary { cursor: pointer; padding: .5rem 2rem .5rem .9rem; position: relative; list-style: none; overflow-wrap: anywhere; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; position: absolute; right: 1rem; top: 1rem; width: .45rem; height: .45rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+details[open] > summary::after { transform: rotate(225deg); top: 1.2rem; }
+summary:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+summary:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+
+.steps { list-style: none; counter-reset: step; margin: 1rem 0 0; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; }
+.steps > li { counter-increment: step; }
+.steps > li + li { border-top: 1px solid var(--line); }
+.steps summary { padding-left: 3rem; }
+.steps summary::before { content: counter(step); position: absolute; left: 1.1rem; color: var(--tone); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps summary span { color: var(--soft); margin-left: .35rem; }
+.steps .more { padding-left: 3rem; }
+
+.rest { margin-top: 1rem; }
+.rest > details { border-bottom: 1px solid var(--line); }
+.rest summary { padding-top: .4rem; padding-bottom: .4rem; }
+.rest summary::after { top: .85rem; }
+.more { padding: 0 1rem 1rem .9rem; }
+.more ul { margin: .4rem 0 0; padding-left: 1.2rem; }
+.kind { color: var(--soft); font-weight: 400; font-size: .9rem; margin-left: .35rem; }
+.badge { border: 1px solid var(--soft); color: var(--soft); border-radius: 1rem; padding: .05rem .5rem; margin-left: .35rem; font-size: .8rem; font-weight: 400; }
+table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+th, td { text-align: left; padding: .35rem .75rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-size: .9rem; }
+footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
+
+@media (max-width: 40rem) {
+  .steps summary span { display: block; margin-left: 0; }
+}
+@media print {
+  :root { --page: #fff; --card: #fff; --ink: #000; --soft: #444; --line: #bbb; }
+  main { max-width: none; padding: 0; }
+  summary::after { display: none; }
+}</style></head><body><main>
+<p class="demo">Demo. The company and everything here are made up.</p>
+<h1>3 teams and groups have nobody looking after them</h1><p class="purpose">Worst first. Click a line for the names and what to do.</p>
+<ol class="steps">
+<li><details><summary><b>1 team and 1 Microsoft 365 group have no owner</b> <span>Nobody can add or remove people or change the settings, except an admin.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Ask the people in it who should look after it, and add them as owners in the Teams or Microsoft 365 admin centre. Two owners is safer than one.</li>
+<li>Turn on the ownerless group policy in the Microsoft 365 admin centre, under Settings, then Org settings, then Services, then Microsoft 365 Groups. It asks the most active members to take over. It covers Microsoft 365 groups and Teams only.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Summer Campaign 2026</b>: Team. No owner at all.</li>
+<li><b>Office Move Lyon</b>: Microsoft 365 group. No owner at all.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/ownerless-groups-teams" rel="noreferrer">Ownerless groups and teams</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>1 team only has owners who are switched off</b> <span>Those owners have left or are blocked, so nobody looks after it.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Ask the people in it who should look after it, and add them as owners in the Teams or Microsoft 365 admin centre. Two owners is safer than one.</li>
+<li>Add the new owner before anyone deletes the old accounts. Once an account is deleted, the group shows no owner at all.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Finance Close</b>: Team. Its owners are switched off: Marta Kowalski.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/ownerless-groups-teams" rel="noreferrer">Ownerless groups and teams</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>1 team hangs on one owner</b> <span>When that person leaves, nobody looks after it.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>Ask each owner to add a second owner. They can do it themselves, in Teams or Outlook.</li>
+<li>Add this to your leaver list: before an account goes, hand over the teams and groups it owns.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Product Launch</b>: Team. Its one owner: Ana Silva.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/ownerless-groups-teams" rel="noreferrer">Ownerless groups and teams</a> (Microsoft)</p>
+</div></details></li>
+<li><details><summary><b>1 security group has no owner</b> <span>Fine if IT looks after them, but nobody else can say who should be in them.</span></summary><div class="more">
+<h3>What to do</h3><ul>
+<li>If IT looks after these, that&#39;s fine. Write that down somewhere, so the next person knows.</li>
+<li>If a group gives access to something a team runs, like a shared folder or an app, make someone from that team the owner.</li>
+</ul>
+<h3>What I saw</h3><ul>
+<li><b>Design Share</b>: Security group. No owner at all.</li>
+</ul>
+<p><a href="https://learn.microsoft.com/en-us/entra/fundamentals/how-to-manage-groups" rel="noreferrer">Manage groups and their owners</a> (Microsoft)</p>
+</div></details></li>
+</ol>
+<div class="rest">
+<details><summary><b>1</b> thing looks fine</summary><div class="more"><ul>
+<li>3 teams and groups have owners who can still sign in.</li>
+</ul></div></details>
+<details><summary><b>0</b> things couldn't be checked, and 7 more this tool never looks at</summary><div class="more" id="unchecked">
+<h3>Look at these by hand</h3><ul>
+<li>Groups synced from your on-site Active Directory. Their owners are set there, not in Entra.</li>
+<li>Distribution lists and mail-enabled security groups. Exchange keeps their owners, so look in the Exchange admin centre.</li>
+<li>SharePoint sites with no group behind them, and their site owners</li>
+<li>Whether the owners still work on what the group is for</li>
+<li>Who is in each group, and whether they should be</li>
+<li>Shared channels and private channels inside a team, which have owners of their own</li>
+<li>Teams and groups in other companies&#39; tenants that your people are guests in</li>
+</ul></div></details>
+<details><summary>What was checked, on 25 December 2026, 09:19</summary><div class="more"><ul>
+<li>2 switched-off accounts, to spot owners who can&#39;t sign in any more.</li>
+<li>4 teams, 2 Microsoft 365 groups and 2 security groups, with their owners.</li>
+<li>2 groups left out: synced from on-site Active Directory, distribution lists, or mail-enabled security groups. Their owners are kept elsewhere.</li>
+</ul></div></details></div>
+<footer>Nothing was changed, this only reads. It names teams, groups and people, so keep it private. Free tool from <a href="https://kumimo.dev" rel="noreferrer">kumimo.dev</a>.</footer>
+</main></body></html>

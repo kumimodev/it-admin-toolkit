@@ -40,6 +40,8 @@ The two added in version 0.3:
 | A Windows laptop, Codex or GitHub Copilot | **Not yet** | **Not yet** |
 | A real Microsoft 365 tenant | **Not yet** | **Not yet** |
 
+`check-all.ps1`, added in version 0.4, runs six of them in a row. It has its own automatic tests, and its demo runs on GitHub's Windows machines in PowerShell 5.1 and 7. It hasn't signed in to a real tenant yet either.
+
 So treat what they say about a real tenant or a managed PC as a first version, and check it before you act on it.
 
 ## leaver-check
