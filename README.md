@@ -14,11 +14,13 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 | You'd rather not find out on Monday that an app stopped working | [app-secrets](skills/app-secrets) | Secrets and single sign-on certificates that run out soon, and who owns each app |
 | Someone asks where the licence money goes | [unused-accounts](skills/unused-accounts) | Accounts nobody has used in 90 days, and the licences they still hold |
 | You want to know if your admins are an easy target | [admin-sign-in](skills/admin-sign-in) | Admins with no second step or a weak one, and how many Global Administrators you have |
+| People left, and their Teams stayed | [ownerless-groups](skills/ownerless-groups) | Teams and groups with no owner, or only owners who have gone |
+| Intune is full of laptops nobody has seen in months | [quiet-devices](skills/quiet-devices) | Devices that stopped checking in, and old records in Entra |
 
 ![A one-page list of 8 things to do before a made-up leaver called Sam goes](docs/leaver-check.png)
 
 <details>
-<summary><b>See what the other five give you</b></summary>
+<summary><b>See what the other seven give you</b></summary>
 
 ![A made-up PC with 7 things to look at, starting with a restart and a setting that won't work on Windows Pro](docs/intune-fault-finder.png)
 
@@ -29,6 +31,10 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 ![4 made-up accounts nobody has used in 90 days, with the licences they hold](docs/unused-accounts.png)
 
 ![2 of 5 made-up admins have a phishing-resistant way to sign in, worst first](docs/admin-sign-in.png)
+
+![3 made-up teams and groups with nobody looking after them](docs/ownerless-groups.png)
+
+![5 made-up devices that have gone quiet for 90 days or more, Intune first](docs/quiet-devices.png)
 
 </details>
 
@@ -55,6 +61,8 @@ powershell -ExecutionPolicy Bypass -File .\ai-app-access.ps1
 powershell -ExecutionPolicy Bypass -File .\app-secrets.ps1
 powershell -ExecutionPolicy Bypass -File .\unused-accounts.ps1
 powershell -ExecutionPolicy Bypass -File .\admin-sign-in.ps1
+powershell -ExecutionPolicy Bypass -File .\ownerless-groups.ps1
+powershell -ExecutionPolicy Bypass -File .\quiet-devices.ps1
 ```
 
 All but the fault finder sign in to your tenant, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder needs nothing, you just run it on the PC with the problem. Add `-Demo` to any of them to try it on a made-up company first.
@@ -67,6 +75,8 @@ Signing in asks for read-only permissions only. An admin may have to approve the
 | ai-app-access | `Directory.Read.All`, `Policy.Read.All` | |
 | app-secrets | `Directory.Read.All` | |
 | unused-accounts | `Directory.Read.All`, `AuditLog.Read.All` | Entra ID P1 or P2 for sign-in dates |
+| ownerless-groups | `Directory.Read.All` | |
+| quiet-devices | `DeviceManagementManagedDevices.Read.All`, `Directory.Read.All` | An Intune licence for the Intune part |
 | admin-sign-in | `Directory.Read.All`, `AuditLog.Read.All` | Entra ID P1 or P2 for sign-in methods |
 
 Without P1 or P2, the last two still do what they can, and say what they couldn't check.
@@ -77,7 +87,7 @@ Install the skill, then say something like *"Sam is leaving on Friday"* or *"Why
 
 It has to be an AI app that runs on your own PC. A web chat can't reach your tenant.
 
-**Claude Code:** pick the bundles you want. *people* has leaver-check and unused-accounts, *intune* has the fault finder, and *security* has ai-app-access, app-secrets and admin-sign-in.
+**Claude Code:** pick the bundles you want. *people* has leaver-check, unused-accounts and ownerless-groups, *intune* has the fault finder and quiet-devices, and *security* has ai-app-access, app-secrets and admin-sign-in.
 
 ```
 /plugin marketplace add kumimodev/it-admin-toolkit
@@ -92,7 +102,7 @@ It has to be an AI app that runs on your own PC. A web chat can't reach your ten
 
 Saying "read-only" is easy, so here's how it's kept true:
 
-- The five that sign in talk to Microsoft Graph in one place only, and that line is written as `GET`. There's no switch to change it.
+- The seven that sign in talk to Microsoft Graph in one place only, and that line is written as `GET`. There's no switch to change it.
 - They ask only for `.Read.All` permissions, and a test checks every one. The fault finder doesn't sign in at all.
 - A test reads each script without running it, and fails the build on any command that isn't on a short allowed list. So `Update-MgUser`, `Remove-...`, a `PATCH`, a registry write or a web download can't slip in. A new command has to be added to the list on purpose, where it shows up in review. [The list is here](tests/ReadOnlyGuard.ps1).
 - The one thing a script writes is its own page, in the folder you run it from. It won't replace a page that's already there unless you add `-Force`.
@@ -108,7 +118,7 @@ On a real check, the screen shows counts and what to do. The names of people, ap
 
 This is a first version, so please read this bit.
 
-- **Tested:** all six with made-up data, by 203 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All six demos run on GitHub's Windows machines in both versions. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
+- **Tested:** all eight with made-up data, by 248 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All eight demos run on GitHub's Windows machines in both versions. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
 - **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again.
 
 Try it on a test tenant first, and get an okay before you run it at work. [The full table is here](SOURCES.md#what-has-been-tested), with every Microsoft page the scripts are built on.

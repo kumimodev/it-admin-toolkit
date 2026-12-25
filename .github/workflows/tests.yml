@@ -49,7 +49,7 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $out = Join-Path ([IO.Path]::GetTempPath()) 'demo-pages'
           New-Item -ItemType Directory -Path $out -Force | Out-Null
-          foreach ($name in 'leaver-check', 'intune-fault-finder', 'ai-app-access', 'app-secrets', 'unused-accounts', 'admin-sign-in') {
+          foreach ($name in 'leaver-check', 'intune-fault-finder', 'ai-app-access', 'app-secrets', 'unused-accounts', 'admin-sign-in', 'ownerless-groups', 'quiet-devices') {
               $page = Join-Path $out "$name.html"
               & "./skills/$name/scripts/$name.ps1" -Demo -OutFile $page -Force
               if (-not (Test-Path $page)) { throw "$name saved no page" }

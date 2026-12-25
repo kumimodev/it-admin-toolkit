@@ -10,10 +10,11 @@
       "source": "./",
       "strict": false,
       "category": "people",
-      "description": "Joiners, leavers, unused accounts and who has access to what",
+      "description": "Joiners, leavers, unused accounts, and teams nobody owns",
       "skills": [
         "./skills/leaver-check",
-        "./skills/unused-accounts"
+        "./skills/unused-accounts",
+        "./skills/ownerless-groups"
       ]
     },
     {
@@ -21,9 +22,10 @@
       "source": "./",
       "strict": false,
       "category": "intune",
-      "description": "Find out why policies and apps don't land on a PC",
+      "description": "Why policies and apps don't land on a PC, and which devices have gone quiet",
       "skills": [
-        "./skills/intune-fault-finder"
+        "./skills/intune-fault-finder",
+        "./skills/quiet-devices"
       ]
     },
     {

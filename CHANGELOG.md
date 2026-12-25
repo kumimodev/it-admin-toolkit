@@ -1,5 +1,14 @@
 # Change log
 
+## 0.3.0, December 2026
+
+Two more checks, both read-only, each with a demo and its own tests.
+
+- **ownerless-groups:** Teams and Microsoft 365 groups with no owner, ones whose only owners are switched off, ones hanging on a single owner, and security groups with no owner. Synced groups and distribution lists are left out, since their owners are kept elsewhere.
+- **quiet-devices:** devices that haven't checked in with Intune for 90 days, device records in Entra not seen for 90 days but still switched on, and switched-off records not seen for 180 days. It warns about BitLocker keys and Autopilot before anything is deleted.
+- The people bundle now has ownerless-groups, and the intune bundle has quiet-devices.
+- 248 automatic tests, up from 203.
+
 ## 0.2.0, December 2026
 
 Three new checks, all read-only, each with a demo and its own tests.

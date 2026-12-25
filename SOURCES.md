@@ -30,6 +30,16 @@ The three added in version 0.2:
 | A Windows laptop, Codex or GitHub Copilot | **Not yet** | **Not yet** | **Not yet** |
 | A real Microsoft 365 tenant | **Not yet** | **Not yet** | **Not yet** |
 
+The two added in version 0.3:
+
+| | ownerless-groups | quiet-devices |
+| --- | --- | --- |
+| Automatic tests with made-up data: Windows PowerShell 5.1, and PowerShell 7 on Windows, Mac and Linux | Pass | Pass |
+| Demo on GitHub's Windows machines, PowerShell 5.1 and 7 | Runs | Runs |
+| Claude Code on Linux, asked in plain words with no skill named | Picked the skill by itself, ran the demo, asked before a real check | Picked the skill by itself, ran the demo, asked before a real check |
+| A Windows laptop, Codex or GitHub Copilot | **Not yet** | **Not yet** |
+| A real Microsoft 365 tenant | **Not yet** | **Not yet** |
+
 So treat what they say about a real tenant or a managed PC as a first version, and check it before you act on it.
 
 ## leaver-check
@@ -127,6 +137,28 @@ Microsoft has no "this is AI" mark for most apps, so spotting them by name, publ
 | Two emergency access accounts | [Emergency access accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) |
 
 Microsoft doesn't publish the full list of names the sign-in methods report can give back. So the script sorts them by pattern: anything with passkey, FIDO, Windows Hello, platform credential or certificate in the name counts as phishing-resistant, and the Authenticator app or a code from an app or token counts as an app. The patterns are at the top of the script, so they're easy to check and change.
+
+## ownerless-groups
+
+| Part | Page |
+| --- | --- |
+| Every group, what kind it is, and its owners | [List groups](https://learn.microsoft.com/en-us/graph/api/group-list), [group](https://learn.microsoft.com/en-us/graph/api/resources/group), the `groupTypes` and `resourceProvisioningOptions` fields |
+| Which accounts are switched off | [List users](https://learn.microsoft.com/en-us/graph/api/user-list), the `accountEnabled` field |
+| What happens with no owner, and the ownerless group policy | [Ownerless groups and teams](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/ownerless-groups-teams) |
+| Adding owners | [Manage groups](https://learn.microsoft.com/en-us/entra/fundamentals/how-to-manage-groups) |
+| Deleted Microsoft 365 groups can come back for 30 days | [Restore a deleted group](https://learn.microsoft.com/en-us/microsoft-365/admin/create-groups/restore-deleted-group) |
+
+"Two owners is safer than one" is my own advice, not a Microsoft rule.
+
+## quiet-devices
+
+| Part | Page |
+| --- | --- |
+| Devices in Intune, and when each last checked in | [List managedDevices](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-list), [managedDevice](https://learn.microsoft.com/en-us/graph/api/resources/intune-devices-manageddevice) |
+| Device records in Entra, and roughly when each was last seen | [device](https://learn.microsoft.com/en-us/graph/api/resources/device) |
+| The date only updates every 14 days or so, so don't use under 21 days. Switch off first, delete later. BitLocker keys go with the device. Don't delete Autopilot devices. | [Manage stale devices](https://learn.microsoft.com/en-us/entra/identity/devices/manage-stale-devices) |
+| Clean-up rules that hide devices after 30 to 270 days | [Device clean-up rules](https://learn.microsoft.com/en-us/intune/governance/configure-cleanup-rules) |
+| Global Reader can read Intune | [Intune roles](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/role-based-access-control) |
 
 ## Software they use
 
