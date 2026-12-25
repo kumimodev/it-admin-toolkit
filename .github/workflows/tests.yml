@@ -58,6 +58,22 @@ jobs:
           ./check-all.ps1 -Demo -Folder (Join-Path $out 'all')
           if (-not (Test-Path (Join-Path $out 'all/index.html'))) { throw 'check-all saved no front page' }
 
+      - name: Run the day-to-day scripts for real, on GitHub's own Windows machine
+        if: runner.os == 'Windows'
+        run: |
+          # No -Demo: these read the real machine. It's a cloud PC, so expect odd answers, like no battery or no Wi-Fi.
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path ([IO.Path]::GetTempPath()) 'real-pages'
+          New-Item -ItemType Directory -Path $out -Force | Out-Null
+          foreach ($name in 'pc-info', 'slow-pc', 'network-check') {
+              $page = Join-Path $out "$name.html"
+              $result = & "./skills/$name/scripts/$name.ps1" -OutFile $page -PassThru
+              if (-not (Test-Path $page)) { throw "$name saved no page" }
+              if (-not @($result.Facts).Count) { throw "$name read nothing from this PC" }
+              Write-Host "$name ran for real: $(@($result.Facts).Count) facts, $(@($result.Findings).Count) findings, $(@($result.Unseen).Count) couldn't be checked"
+              foreach ($item in $result.Unseen) { Write-Host "  couldn't check $($item.Name): $($item.Note)" }
+          }
+
       - name: Run the exact command from the README, in a new Windows PowerShell
         if: runner.os == 'Windows'
         shell: cmd
