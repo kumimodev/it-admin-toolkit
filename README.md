@@ -4,7 +4,7 @@
 
 **Small checks for Microsoft 365, Intune and the help desk. Nineteen scripts: eight for your tenant, eleven for the PC in front of you. Run them yourself, or let your AI run them for you.**
 
-Each one answers a question you get at work, and ends with a short to-do list. The scripts only read. They can't switch off an account, an app or a policy, that part stays with you.
+Each one answers a question you get at work, and ends with a short to-do list. The scripts only read. They can't switch off an account, an app or a policy: that part stays with you.
 
 | When this happens | Use | You get |
 | --- | --- | --- |
@@ -128,7 +128,7 @@ powershell -ExecutionPolicy Bypass -File .\app-list.ps1 -Name chrome
 powershell -ExecutionPolicy Bypass -File .\user-lookup.ps1 -User lena.fischer@contoso.com
 ```
 
-The ones that look at your tenant sign in, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder and the ten PC ones (pc-info, slow-pc, network-check, printer-check, disk-space, update-check, crash-check, office-check, share-check and app-list) need nothing, you just run them on the PC. Add `-Demo` to any of them to try it on made-up data first.
+The ones that look at your tenant sign in, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder and the ten PC ones (pc-info, slow-pc, network-check, printer-check, disk-space, update-check, crash-check, office-check, share-check and app-list) need nothing. You just run them on the PC. Add `-Demo` to any of them to try it on made-up data first.
 
 Signing in asks for read-only permissions only. An admin may have to approve them, and that approval is saved in your tenant for Microsoft's Graph PowerShell app.
 
@@ -191,7 +191,7 @@ This is a first version, so please read this bit.
 
 Try it on a test tenant first, and get an okay before you run it at work. [The full table is here](SOURCES.md#what-has-been-tested), with every Microsoft page the scripts are built on.
 
-If one gets something wrong, [open an issue](https://github.com/kumimodev/it-admin-toolkit/issues/new/choose) and say what you saw. Leave out names and tenant details, issues are public. Ideas for new checks are welcome too, and [here's how to help](CONTRIBUTING.md).
+If one gets something wrong, [open an issue](https://github.com/kumimodev/it-admin-toolkit/issues/new/choose) and say what you saw. Leave out names and tenant details, because issues are public. Ideas for new checks are welcome too, and [here's how to help](CONTRIBUTING.md).
 
 ## Practise on something that isn't work
 
