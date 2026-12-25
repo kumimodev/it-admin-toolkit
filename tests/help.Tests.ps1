@@ -20,7 +20,7 @@ Describe 'help and version' {
         $code = Get-Content -LiteralPath $Path -Raw
         $code | Should -Match '(?m)^<#PSScriptInfo'
         [regex]::Match($code, '(?m)^\.VERSION (\S+)').Groups[1].Value | Should -Be $script:Latest
-        $code | Should -Match '(?m)^\.GUID [0-9a-f-]{36}$'
+        $code | Should -Match '(?m)^\.GUID [0-9a-f-]{36}\r?$'
         if (Get-Command -Name Test-ScriptFileInfo -ErrorAction SilentlyContinue) {
             (Test-ScriptFileInfo -Path $Path).Name | Should -Be $Name
         }
