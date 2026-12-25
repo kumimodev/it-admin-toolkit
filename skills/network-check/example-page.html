@@ -76,13 +76,13 @@ footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
 <tr><th>Entra, for joining PCs</th><td>answers, 71 ms</td></tr>
 </tbody></table>
 <ol class="steps">
-<li><details><summary><b>The hosts file sends outlook.office365.com to 10.20.0.15, which is likely why Outlook and Exchange can&#39;t be reached</b> <span>This line overrides the real address. Old tests and migrations leave these behind.</span></summary><div class="more">
+<li><details><summary><b>The hosts file sends outlook.office365.com to 192.168.1.10, which is likely why Outlook and Exchange can&#39;t be reached</b> <span>This line overrides the real address. Old tests and migrations leave these behind.</span></summary><div class="more">
 <h3>What to do</h3><ul>
 <li>Open C:\Windows\System32\drivers\etc\hosts in Notepad, run as administrator, and put a # in front of the line. Ask first if you don&#39;t know why it&#39;s there.</li>
 <li>Then run ipconfig /flushdns and this check again.</li>
 </ul>
 <h3>What I saw</h3><ul>
-<li><b>10.20.0.15  outlook.office365.com</b>: in the hosts file</li>
+<li><b>192.168.1.10  outlook.office365.com</b>: in the hosts file</li>
 </ul>
 </div></details></li>
 <li><details><summary><b>The Wi-Fi signal is weak, 34%</b> <span>Calls break up and things time out. The line at 50% is a rule of thumb.</span></summary><div class="more">
@@ -116,7 +116,7 @@ footer { margin-top: 1rem; color: var(--soft); font-size: .9rem; }
 <li>Other PCs, and the router&#39;s own settings</li>
 <li>Anything about the person who uses it</li>
 </ul></div></details>
-<details><summary>What was checked, on 25 December 2026, 16:34</summary><div class="more"><ul>
+<details><summary>What was checked, on 25 December 2026, 16:54</summary><div class="more"><ul>
 <li>The network connections with an address, their router, name servers, and whether a VPN is on</li>
 <li>The Wi-Fi signal, from netsh wlan show interfaces</li>
 <li>The proxy for this person and for Windows, and the hosts file</li>

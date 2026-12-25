@@ -543,7 +543,7 @@ function Get-DemoFacts {
         Router      = New-Part @{ Answered = 3; Ms = 9 }
         Wifi        = New-Part 34
         Proxy       = New-Part @{ User = 'proxy.contoso.local:8080'; Script = $null; System = $null }
-        Hosts       = New-Part @('10.20.0.15  outlook.office365.com')
+        Hosts       = New-Part @('192.168.1.10  outlook.office365.com')
         Doors       = @(
             New-Door 'The internet, Windows'' own test' 'www.msftconnecttest.com' 80 41 $null
             New-Door 'Microsoft 365 sign-in' 'login.microsoftonline.com' 443 63 $null

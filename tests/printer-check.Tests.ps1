@@ -95,7 +95,7 @@ Describe 'printer-check' {
             $out = Join-Path $TestDrive 'demo.html'
             $screen = (& $script:ScriptPath -Demo -OutFile $out) -join "`n"
             $screen | Should -Match '^Demo: this PC'
-            $screen | Should -Match '1\. Office MFP 2F doesn''t answer at 10\.0\.4\.21'
+            $screen | Should -Match '1\. Office MFP 2F doesn''t answer at 192\.168\.1\.50'
             Get-Content -LiteralPath $out -Raw | Should -Match '3 print jobs stuck on Office MFP 2F'
         }
         It 'fills in every word on the page' {
