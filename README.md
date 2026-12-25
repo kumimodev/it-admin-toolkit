@@ -66,6 +66,8 @@ Leave out `-Demo` for your own tenant. It signs in once with every read permissi
 
 Open a folder, read the script, copy it, run it. Each script is one file that stands on its own.
 
+Each one explains itself too: `Get-Help .\app-secrets.ps1 -Full` shows what it checks, what it never looks at, and examples.
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\leaver-check.ps1 -User sam.okafor@contoso.com
 powershell -ExecutionPolicy Bypass -File .\intune-fault-finder.ps1 -Setting AllowWindowsSpotlight
