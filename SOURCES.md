@@ -40,6 +40,17 @@ The two added in version 0.3:
 | A Windows laptop, Codex or GitHub Copilot | **Not yet** | **Not yet** |
 | A real Microsoft 365 tenant | **Not yet** | **Not yet** |
 
+The five day-to-day ones added in version 0.6, as of 25 December 2026:
+
+| | pc-info | slow-pc | network-check | printer-check | user-lookup |
+| --- | --- | --- | --- | --- | --- |
+| Automatic tests with made-up data: Windows PowerShell 5.1, and PowerShell 7 on Windows, Mac and Linux | Pass | Pass | Pass | Pass | Pass |
+| Demo on GitHub's Windows machines, PowerShell 5.1 and 7 | Runs | Runs | Runs | Runs | Runs |
+| Run for real, no demo, on GitHub's Windows machine with every change | Runs. It's a cloud PC, so it rightly says no TPM, Secure Boot off and BitLocker off | Runs, nothing slow found | Runs. This caught a real bug with virtual machine network cards, now fixed and tested | Runs. Finds only Microsoft Print to PDF, which is right for that machine | Doesn't apply, it needs a tenant |
+| Claude Code on Linux, asked in plain words with no skill named | Picked the skill, saw it wasn't on the laptop, gave the steps to run it there | Picked the skill, gave the steps, offered the demo | Picked the skill, gave the steps, explained it goes out on the network | Picked the skill, gave the steps, offered the demo | Picked the skill, explained the sign-in and licence it needs, asked before a real check |
+| A real PC with printers, a laptop with a battery, or Wi-Fi | **Not yet** | **Not yet** | **Not yet** | **Not yet** | Doesn't apply |
+| A real Microsoft 365 tenant | Doesn't apply | Doesn't apply | Doesn't apply | Doesn't apply | **Not yet** |
+
 `check-all.ps1`, added in version 0.4, runs six of them in a row. It has its own automatic tests, and its demo runs on GitHub's Windows machines in PowerShell 5.1 and 7. It hasn't signed in to a real tenant yet either.
 
 So treat what they say about a real tenant or a managed PC as a first version, and check it before you act on it.
@@ -161,6 +172,67 @@ Microsoft doesn't publish the full list of names the sign-in methods report can 
 | The date only updates every 14 days or so, so don't use under 21 days. Switch off first, delete later. BitLocker keys go with the device. Don't delete Autopilot devices. | [Manage stale devices](https://learn.microsoft.com/en-us/entra/identity/devices/manage-stale-devices) |
 | Clean-up rules that hide devices after 30 to 270 days | [Device clean-up rules](https://learn.microsoft.com/en-us/intune/governance/configure-cleanup-rules) |
 | Global Reader can read Intune | [Intune roles](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/role-based-access-control) |
+
+## pc-info
+
+| Part | Page |
+| --- | --- |
+| Serial number, BIOS version and date | [Win32_BIOS](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-bios) |
+| Windows, last restart, memory | [Win32_OperatingSystem](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-operatingsystem) |
+| Installed updates and their dates | [Win32_QuickFixEngineering](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-quickfixengineering) |
+| TPM, and BitLocker's protection status (0 is off, 1 is on) | [Win32_Tpm](https://learn.microsoft.com/en-us/windows/win32/secprov/win32-tpm), [GetProtectionStatus](https://learn.microsoft.com/en-us/windows/win32/secprov/getprotectionstatus-win32-encryptablevolume) |
+| How the PC is joined | [dsregcmd /status](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-device-dsregcmd) |
+| Windows 11 needs TPM 2.0 and Secure Boot | [Windows 11 requirements](https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements) |
+| Windows 10 support ended on 14 October 2025 | [Windows 10 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro) |
+| Fast Startup doesn't apply to Restart, so Shut down isn't a full restart | [Fast Startup](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/fast-startup-causes-system-hibernation-shutdown-fail) |
+| Freeing disk space | [Storage Sense](https://learn.microsoft.com/en-us/windows/configuration/storage/storage-sense) |
+
+The battery line at 60% and the BIOS line at three years are my own rules of thumb, and the page says so.
+
+## slow-pc
+
+| Part | Page |
+| --- | --- |
+| Memory and last restart | [Win32_OperatingSystem](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-operatingsystem) |
+| Apps that start with Windows | [Win32_StartupCommand](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-startupcommand) |
+| SSD or hard disk (MediaType 3 is HDD, 4 is SSD) | [MSFT_PhysicalDisk](https://learn.microsoft.com/en-us/windows-hardware/drivers/storage/msft-physicaldisk) |
+| Startup apps, storage and other common causes | [Tips to improve PC performance](https://support.microsoft.com/en-us/windows/tips-to-improve-pc-performance-in-windows-b3b3ef5b-5953-fb6a-2528-4bbed82fba96) |
+
+The lines at 90% memory, 80% processor and 10 startup apps are rules of thumb.
+
+## network-check
+
+| Part | Page |
+| --- | --- |
+| Addresses, router and name servers | [Win32_NetworkAdapterConfiguration](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-networkadapterconfiguration) |
+| The names it tests: sign-in, Outlook and Teams | [Microsoft 365 URLs and IP address ranges](https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges) |
+| Intune | [Intune network endpoints](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/intune-endpoints) |
+| Entra device registration | [Hybrid join network requirements](https://learn.microsoft.com/en-us/entra/identity/devices/how-to-hybrid-join) |
+| www.msftconnecttest.com is Windows' own internet test | [Network status alerts (NCSI)](https://learn.microsoft.com/en-us/troubleshoot/windows-client/networking/internet-explorer-edge-open-connect-corporate-public-network) |
+| Fixing DNS | [Troubleshooting DNS](https://learn.microsoft.com/en-us/troubleshoot/windows-server/networking/troubleshoot-dns-guidance) |
+
+## printer-check
+
+| Part | Page |
+| --- | --- |
+| Printer status and what the printer reports, code by code | [Win32_Printer](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-printer) |
+| Print jobs | [Win32_PrintJob](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-printjob) |
+| A network printer's address and port | [Win32_TCPIPPrinterPort](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-tcpipprinterport) |
+| Common fixes | [Fix printer problems in Windows](https://support.microsoft.com/en-us/windows/fix-printer-connection-and-printing-problems-in-windows-fb830bff-7702-6349-33cd-9443fe987f73) |
+
+## user-lookup
+
+| Part | Page |
+| --- | --- |
+| The account, password date and licences | [Get user](https://learn.microsoft.com/en-us/graph/api/user-get) |
+| Licence errors and what each means | [licenseAssignmentState](https://learn.microsoft.com/en-us/graph/api/resources/licenseassignmentstate), [Fix group licence errors](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses) |
+| Licence names | [Product names and service plans](https://learn.microsoft.com/en-us/entra/identity/users/licensing-service-plan-reference) |
+| Sign-in methods and the default second step | [userRegistrationDetails](https://learn.microsoft.com/en-us/graph/api/resources/userregistrationdetails) |
+| Recent sign-ins, and that the API needs Entra ID P1 or P2 | [List signIns](https://learn.microsoft.com/en-us/graph/api/signin-list), [Access activity logs](https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-access-activity-logs) |
+| What each error code means | [Sign-in error codes](https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes) |
+| Smart lockout: a minute at first, and self-service reset or an admin gets them back in | [Smart lockout](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-password-smart-lockout) |
+| Groups, roles, manager and devices | [memberOf](https://learn.microsoft.com/en-us/graph/api/user-list-memberof), [manager](https://learn.microsoft.com/en-us/graph/api/user-list-manager), [ownedDevices](https://learn.microsoft.com/en-us/graph/api/user-list-owneddevices) |
+| Getting back in after losing a phone | [Temporary Access Pass](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass) |
 
 ## Software they use
 

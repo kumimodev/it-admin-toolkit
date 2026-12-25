@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/kumimodev/it-admin-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/kumimodev/it-admin-toolkit/actions/workflows/tests.yml) ![PowerShell 5.1 and 7](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE) ![Read-only](https://img.shields.io/badge/changes%20to%20your%20tenant-none-2ea44f) [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-**Small checks for Microsoft 365 and Intune admins. Run the script yourself, or let your AI run it for you.**
+**Small checks for Microsoft 365, Intune and the help desk. Thirteen scripts: eight for your tenant, five for the PC in front of you. Run them yourself, or let your AI run them for you.**
 
 Each one answers a question you get at work, and ends with a short to-do list. The scripts only read. They can't switch off an account, an app or a policy, that part stays with you.
 
