@@ -307,6 +307,41 @@ That group changes count from the next sign-in, and that drives mapped by addres
 
 The list of remote access tools and the 7 days for "recently" are my own choices.
 
+## sign-in-check
+
+| Part | Page |
+| --- | --- |
+| What dsregcmd /status reports: join state, DeviceAuthStatus, TpmProtected, NgcSet, AzureAdPrt and the PRT diagnostics | [Troubleshoot devices with dsregcmd](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-device-dsregcmd) |
+| A PRT is valid for 90 days and renewed every 4 hours at Windows sign-in | [What is a Primary Refresh Token](https://learn.microsoft.com/en-us/entra/identity/devices/concept-primary-refresh-token) |
+| What each AADSTS code means | [Microsoft Entra authentication and authorization error codes](https://learn.microsoft.com/en-us/entra/identity-platform/reference-error-codes) |
+| A switched-off or deleted device can't reach cloud resources | [Microsoft Entra device management FAQ](https://learn.microsoft.com/en-us/entra/identity/devices/faq) |
+| The clock setting: Type is NoSync, NTP, NT5DS or AllSync | [Windows Time service tools and settings](https://learn.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings) |
+| Windows Hello for Business | [Windows Hello for Business](https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/) |
+
+A day without a renewed token is my own line, from the 4 hours above. That a wrong clock can make sign-ins fail is general know-how, not from one page.
+
+## onedrive-check
+
+| Part | Page |
+| --- | --- |
+| Office and File Explorer can't open files whose full path is longer than 260 characters | [What are the file path length limits](https://support.microsoft.com/en-us/onedrive/what-are-file-path-length-limits) |
+| No more than 300,000 items recommended, PST files synced less often, OneDrive doesn't run elevated | [Restrictions and limitations in OneDrive and SharePoint](https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint) |
+| Moving a PST out of OneDrive | [How to remove an Outlook PST data file from OneDrive](https://support.microsoft.com/en-us/onedrive/how-to-remove-an-outlook-pst-data-file-from-onedrive) |
+| Backing up Desktop, Documents and Pictures, from the Backup tab | [Redirect and move Windows known folders to OneDrive](https://learn.microsoft.com/en-us/sharepoint/redirect-known-folders) |
+| Starting OneDrive and adding an account | [Fix OneDrive sync problems](https://support.microsoft.com/en-us/office/fix-onedrive-sync-problems-0899b115-05f7-45ec-95b2-e4cc8c4670b2) |
+
+Where OneDrive keeps its accounts (HKCU\Software\Microsoft\OneDrive\Accounts) and the cloud-only file attributes aren't on one Microsoft page. They're what the OneDrive app writes, and the same attributes disk-space uses. The 5 GB and 10% lines for the disk are rules of thumb.
+
+## device-check
+
+| Part | Page |
+| --- | --- |
+| Device Manager error codes, what each means and Microsoft's advice | [Device Manager error messages](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/device-manager-error-messages), and the page for each code linked from there |
+| The company policies Let Windows apps access the camera and microphone: 0 user in control, 1 force allow, 2 force deny | [Policy CSP, Privacy](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy) |
+| The camera and microphone switches in Settings | [Manage app permissions for your camera in Windows](https://support.microsoft.com/en-us/windows/manage-app-permissions-for-your-camera-in-windows-87ebc757-1f87-7bbf-84b5-0686afb6ca6b) |
+
+Where Settings keeps those switches (CapabilityAccessManager\ConsentStore) and the times that show an app is using the camera aren't documented by Microsoft. They're what Windows writes, and could change. Telling microphones from speakers goes by the device's name.
+
 ## Software they use
 
 | What | Licence | Used for |

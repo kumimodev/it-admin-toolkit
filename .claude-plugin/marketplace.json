@@ -45,7 +45,7 @@
       "source": "./",
       "strict": false,
       "category": "helpdesk",
-      "description": "Day-to-day help desk checks: a PC's serial number and health, slowness, network, printing, disk space, Windows Update, crashes, Office and Outlook, shared drives, installed programs, and one person's account and sign-ins",
+      "description": "Day-to-day help desk checks: a PC's serial number and health, slowness, network, printing, disk space, Windows Update, crashes, Office and Outlook, shared drives, installed programs, single sign-on, OneDrive, cameras and headsets, and one person's account and sign-ins",
       "skills": [
         "./skills/pc-info",
         "./skills/slow-pc",
@@ -57,6 +57,9 @@
         "./skills/office-check",
         "./skills/share-check",
         "./skills/app-list",
+        "./skills/sign-in-check",
+        "./skills/onedrive-check",
+        "./skills/device-check",
         "./skills/user-lookup"
       ]
     }

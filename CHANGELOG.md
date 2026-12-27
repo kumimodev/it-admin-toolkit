@@ -1,5 +1,14 @@
 # Change log
 
+## 0.8.0, December 2026
+
+Three more day-to-day scripts, for the tickets that are about the person's own setup.
+
+- **sign-in-check:** "Teams keeps asking me to sign in". It reads dsregcmd /status: how the PC is joined (Microsoft Entra joined, hybrid joined, registered or not at all), whether Entra still knows the PC, and whether Windows holds a Primary Refresh Token for the person and when it was last renewed. When getting one failed, it turns the AADSTS code Microsoft sent back into plain words, like a password change or a Conditional Access block, with the step to try. It also checks Windows Hello and that the clock is set automatically. The organisation's name, device ID and sign-in name stay in the page.
+- **onedrive-check:** "OneDrive isn't syncing". It checks OneDrive is installed, running and signed in to a work account, and whether Desktop, Documents and Pictures are backed up to it. Then it walks the OneDrive folder without opening or downloading anything: how many items, how many only in the cloud, paths longer than the 260 characters Office and File Explorer can open, Outlook data files, and more than the 300,000 items Microsoft recommends.
+- **device-check:** "my camera or headset doesn't work in Teams". It lists the cameras, microphones and speakers Windows sees, reads the camera and microphone privacy switches (for everyone, for apps, for desktop apps and for Teams) and any company policy that turns them off, says when another app is holding the camera, checks the Windows Audio service, and turns Device Manager error codes into plain words with Microsoft's advice.
+- All three run for real on GitHub's own Windows machine on every change, and join the *helpdesk* bundle.
+
 ## 0.7.0, December 2026
 
 Six more day-to-day scripts, for the tickets that come in every week.
