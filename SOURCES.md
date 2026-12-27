@@ -342,6 +342,18 @@ Where OneDrive keeps its accounts (HKCU\Software\Microsoft\OneDrive\Accounts) an
 
 Where Settings keeps those switches (CapabilityAccessManager\ConsentStore) and the times that show an app is using the camera aren't documented by Microsoft. They're what Windows writes, and could change. Telling microphones from speakers goes by the device's name.
 
+## teams-check
+
+| Part | Page |
+| --- | --- |
+| The add-in's folder, its registry key, LoadBehavior 3, Outlook in administrator mode, and the policy that blocks it; the new Outlook doesn't use it | [Resolve Teams Meeting add-in issues in classic Outlook](https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/meetings/resolve-teams-meeting-add-in-issues) |
+| The new Teams cache folder, and resetting the app | [Clear the Teams client cache](https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/clear-teams-cache) |
+| Teams needs Windows 10 build 19041 or later and the latest WebView2 | [Teams system requirements](https://learn.microsoft.com/en-us/microsoftteams/teams-client-system-requirements) |
+| Where the WebView2 Runtime version is kept | [Distribute your app and the WebView2 Runtime](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution) |
+| Classic Teams no longer available since 1 July 2025 | [End of availability for classic Teams](https://learn.microsoft.com/en-us/microsoftteams/teams-classic-client-end-of-availability) |
+
+The 2 GB line for the cache is my own rule of thumb.
+
 ## Software they use
 
 | What | Licence | Used for |

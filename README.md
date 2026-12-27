@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/kumimodev/it-admin-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/kumimodev/it-admin-toolkit/actions/workflows/tests.yml) ![PowerShell 5.1 and 7](https://img.shields.io/badge/PowerShell-5.1%20%7C%207-5391FE) ![Read-only](https://img.shields.io/badge/changes%20to%20your%20tenant-none-2ea44f) [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-**Small checks for Microsoft 365, Intune and the help desk. Twenty-two scripts: eight for your tenant, fourteen for the PC in front of you. Run them yourself, or let your AI run them for you.**
+**Small checks for Microsoft 365, Intune and the help desk. Twenty-three scripts: eight for your tenant, fifteen for the PC in front of you. Run them yourself, or let your AI run them for you.**
 
 Each one answers a question you get at work, and ends with a short to-do list. The scripts only read. They can't switch off an account, an app or a policy: that part stays with you.
 
@@ -33,13 +33,14 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 | "Teams keeps asking me to sign in" | [sign-in-check](skills/sign-in-check) | How the PC is joined, whether Windows holds a sign-in token for the person, and the error Microsoft sent back when it didn't |
 | "OneDrive isn't syncing" | [onedrive-check](skills/onedrive-check) | Running and signed in, Desktop and Documents backed up, and files OneDrive will struggle with, like paths too long to open |
 | "My camera or headset doesn't work in Teams" | [device-check](skills/device-check) | Cameras, microphones and speakers, the privacy switches that block them, an app holding the camera, and Device Manager errors in plain words |
+| "The Teams button is gone from Outlook" | [teams-check](skills/teams-check) | New or classic Teams, WebView2, the Teams Meeting add-in in Outlook, and how big the cache has grown |
 | "It won't print" | [printer-check](skills/printer-check) | The spooler, stuck jobs, printers that are offline, paused or don't answer, and what the printer itself reports |
 | "Lena can't sign in" | [user-lookup](skills/user-lookup) | One person's account, licences, sign-in methods, and their last ten sign-ins with why any failed, in plain words |
 
 ![A one-page list of 8 things to do before a made-up leaver called Sam goes](docs/leaver-check.png)
 
 <details>
-<summary><b>See what the other twenty-one give you</b></summary>
+<summary><b>See what the other twenty-two give you</b></summary>
 
 ![A made-up PC with 7 things to look at, starting with a restart and a setting that won't work on Windows Pro](docs/intune-fault-finder.png)
 
@@ -78,6 +79,8 @@ Each one answers a question you get at work, and ends with a short to-do list. T
 ![A made-up laptop with two paths too long to open, an Outlook file inside OneDrive, and the Desktop not backed up](docs/onedrive-check.png)
 
 ![A made-up laptop where the microphone is off for desktop apps, Zoom holds the camera and Bluetooth has stopped](docs/device-check.png)
+
+![A made-up laptop where Outlook turned the Teams add-in off, classic Teams is still there and the cache is 3.4 GB](docs/teams-check.png)
 
 ![A made-up office PC with 3 print jobs stuck behind a printer that moved to a new address](docs/printer-check.png)
 
@@ -137,10 +140,11 @@ powershell -ExecutionPolicy Bypass -File .\app-list.ps1 -Name chrome
 powershell -ExecutionPolicy Bypass -File .\sign-in-check.ps1
 powershell -ExecutionPolicy Bypass -File .\onedrive-check.ps1
 powershell -ExecutionPolicy Bypass -File .\device-check.ps1
+powershell -ExecutionPolicy Bypass -File .\teams-check.ps1
 powershell -ExecutionPolicy Bypass -File .\user-lookup.ps1 -User lena.fischer@contoso.com
 ```
 
-The ones that look at your tenant sign in, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder and the thirteen PC ones (pc-info, slow-pc, network-check, printer-check, disk-space, update-check, crash-check, office-check, share-check, app-list, sign-in-check, onedrive-check and device-check) need nothing. You just run them on the PC. Add `-Demo` to any of them to try it on made-up data first.
+The ones that look at your tenant sign in, so they need Microsoft's own module once: `Install-Module Microsoft.Graph.Authentication -Scope CurrentUser`. The fault finder and the fourteen PC ones (pc-info, slow-pc, network-check, printer-check, disk-space, update-check, crash-check, office-check, share-check, app-list, sign-in-check, onedrive-check, device-check and teams-check) need nothing. You just run them on the PC. Add `-Demo` to any of them to try it on made-up data first.
 
 Signing in asks for read-only permissions only. An admin may have to approve them, and that approval is saved in your tenant for Microsoft's Graph PowerShell app.
 
@@ -163,7 +167,7 @@ Install the skill, then say something like *"Sam is leaving on Friday"* or *"Why
 
 It has to be an AI app that runs on your own PC. A web chat can't reach your tenant.
 
-**Claude Code:** pick the bundles you want. *people* has leaver-check, unused-accounts and ownerless-groups, *intune* has the fault finder and quiet-devices, *security* has ai-app-access, app-secrets and admin-sign-in, and *helpdesk* has pc-info, slow-pc, network-check, printer-check, disk-space, update-check, crash-check, office-check, share-check, app-list, sign-in-check, onedrive-check, device-check and user-lookup.
+**Claude Code:** pick the bundles you want. *people* has leaver-check, unused-accounts and ownerless-groups, *intune* has the fault finder and quiet-devices, *security* has ai-app-access, app-secrets and admin-sign-in, and *helpdesk* has pc-info, slow-pc, network-check, printer-check, disk-space, update-check, crash-check, office-check, share-check, app-list, sign-in-check, onedrive-check, device-check, teams-check and user-lookup.
 
 ```
 /plugin marketplace add kumimodev/it-admin-toolkit
@@ -180,7 +184,7 @@ It has to be an AI app that runs on your own PC. A web chat can't reach your ten
 Saying "read-only" is easy, so here's how it's kept true:
 
 - The eight that sign in talk to Microsoft Graph in one place only, and that line is written as `GET`. There's no switch to change it.
-- They ask only for `.Read.All` permissions, and a test checks every one. The fault finder and the thirteen PC ones don't sign in at all.
+- They ask only for `.Read.All` permissions, and a test checks every one. The fault finder and the fourteen PC ones don't sign in at all.
 - A test reads each script without running it, and fails the build on any command that isn't on a short allowed list. So `Update-MgUser`, `Remove-...`, a `PATCH`, a registry write or a web download can't slip in. A new command has to be added to the list on purpose, where it shows up in review. [The list is here](tests/ReadOnlyGuard.ps1).
 - The one thing a script writes is its own page, in the folder you run it from. It won't replace a page that's already there unless you add `-Force`.
 - The page holds no scripts and loads nothing from the internet.
@@ -198,8 +202,8 @@ The day-to-day ones are different, because the details are the point: pc-info sh
 
 This is a first version, so please read this bit.
 
-- **Tested:** all twenty-two, and check-all, with made-up data, by 673 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All twenty-two demos and check-all run on GitHub's Windows machines in both versions. The thirteen PC scripts also run for real there, without -Demo, on every change. That's how a real bug in network-check was caught before anyone used it. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
-- **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, printer-check on a real PC with printers, update-check and crash-check on a PC that really has failed updates or crashes, office-check with real Outlook add-ins, share-check against a real file server, sign-in-check on a PC joined to Entra, onedrive-check with a real OneDrive, device-check with a real camera and headset, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again. If you try one on a test tenant, [tell me how it went](https://github.com/kumimodev/it-admin-toolkit/issues/new?template=tried-it.yml), good or bad.
+- **Tested:** all twenty-three, and check-all, with made-up data, by 699 automatic tests that run on Windows PowerShell 5.1, and on PowerShell 7 on Windows, Mac and Linux, every time something changes. All twenty-three demos and check-all run on GitHub's Windows machines in both versions. The fourteen PC scripts also run for real there, without -Demo, on every change. That's how a real bug in network-check was caught before anyone used it. The leaver check and the fault finder also ran on my own Windows laptop. Claude Code on Linux picked each skill by itself from a plain request, ran the demo, and asked before going any further.
+- **Not tested yet:** a real Microsoft 365 tenant, a PC managed by Intune, printer-check on a real PC with printers, update-check and crash-check on a PC that really has failed updates or crashes, office-check with real Outlook add-ins, share-check against a real file server, sign-in-check on a PC joined to Entra, onedrive-check with a real OneDrive, device-check with a real camera and headset, teams-check with classic Outlook and the Teams add-in, and a full run through an AI app on Windows. Claude Code found the Intune skill by itself, but blocked the demo script. I've changed the commands since and not tried them again. If you try one on a test tenant, [tell me how it went](https://github.com/kumimodev/it-admin-toolkit/issues/new?template=tried-it.yml), good or bad.
 
 Try it on a test tenant first, and get an okay before you run it at work. [The full table is here](SOURCES.md#what-has-been-tested), with every Microsoft page the scripts are built on.
 
