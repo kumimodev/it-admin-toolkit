@@ -183,7 +183,7 @@ Microsoft doesn't publish the full list of names the sign-in methods report can 
 | TPM, and BitLocker's protection status (0 is off, 1 is on) | [Win32_Tpm](https://learn.microsoft.com/en-us/windows/win32/secprov/win32-tpm), [GetProtectionStatus](https://learn.microsoft.com/en-us/windows/win32/secprov/getprotectionstatus-win32-encryptablevolume) |
 | How the PC is joined | [dsregcmd /status](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-device-dsregcmd) |
 | Windows 11 needs TPM 2.0 and Secure Boot | [Windows 11 requirements](https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements) |
-| Windows 10 support ended on 14 October 2025 | [Windows 10 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro) |
+| Windows 10 support ended on 14 October 2025. The LTSC editions have their own dates, so the scripts leave them out of that warning | [Windows 10 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro) |
 | Fast Startup doesn't apply to Restart, so Shut down isn't a full restart | [Fast Startup](https://learn.microsoft.com/en-us/troubleshoot/windows-client/setup-upgrade-and-drivers/fast-startup-causes-system-hibernation-shutdown-fail) |
 | Freeing disk space | [Storage Sense](https://learn.microsoft.com/en-us/windows/configuration/storage/storage-sense) |
 
@@ -255,7 +255,7 @@ The lines at 1 GB worth cleaning, 5 GB of downloads, 90 days for an old profile 
 | Result codes: 2 succeeded, 3 with errors, 4 failed, 5 aborted | [OperationResultCode](https://learn.microsoft.com/en-us/windows/win32/api/wuapi/ne-wuapi-operationresultcode) |
 | Company update server (WUServer, UseWUServer) and automatic updates off (NoAutoUpdate) | [Windows Update settings](https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings) |
 | Monthly security updates | [Windows release cycle](https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle) |
-| Windows 10 support ended on 14 October 2025 | [Windows 10 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro) |
+| Windows 10 support ended on 14 October 2025. The LTSC editions have their own dates, so the scripts leave them out of that warning | [Windows 10 lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro) |
 
 The lines at 45 days with no monthly update, 7 days for Defender signatures and 10 GB free are rules of thumb.
 
@@ -340,7 +340,7 @@ Where OneDrive keeps its accounts (HKCU\Software\Microsoft\OneDrive\Accounts) an
 | The company policies Let Windows apps access the camera and microphone: 0 user in control, 1 force allow, 2 force deny | [Policy CSP, Privacy](https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy) |
 | The camera and microphone switches in Settings | [Manage app permissions for your camera in Windows](https://support.microsoft.com/en-us/windows/manage-app-permissions-for-your-camera-in-windows-87ebc757-1f87-7bbf-84b5-0686afb6ca6b) |
 
-Where Settings keeps those switches (CapabilityAccessManager\ConsentStore) and the times that show an app is using the camera aren't documented by Microsoft. They're what Windows writes, and could change. Telling microphones from speakers goes by the device's name.
+Where Settings keeps those switches (CapabilityAccessManager\ConsentStore) and the times that show an app is using the camera aren't documented by Microsoft. They're what Windows writes, and could change. Telling microphones from speakers goes by the device's name, which Windows writes in its own language. The list of words (Mikrofon, Microfoon, Microfono and so on) is my own, not Microsoft's.
 
 ## teams-check
 
