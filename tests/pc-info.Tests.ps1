@@ -72,6 +72,10 @@ Describe 'pc-info' {
         It 'warns about Windows 10' {
             $pc = New-Pc; $pc.Windows.Value['Caption'] = 'Microsoft Windows 10 Pro'
             (Get-Answer $pc).Findings.Text | Should -Contain 'It runs Windows 10, which Microsoft stopped supporting on 14 October 2025'
+            $pc = New-Pc; $pc.Windows.Value['Caption'] = 'Microsoft Windows 10 Enterprise LTSC'
+            $result = Get-Answer $pc
+            $result.Findings.Text | Should -Not -Contain 'It runs Windows 10, which Microsoft stopped supporting on 14 October 2025'
+            $result.Fine | Should -Contain 'It runs Microsoft Windows 10 Enterprise LTSC. LTSC editions have their own support dates, on Microsoft''s lifecycle pages.'
         }
         It 'warns when BitLocker is off, and says so when it could not look' {
             (Get-Answer (New-Pc @{ BitLocker = @{ Ok = $true; Value = [pscustomobject]@{ DriveLetter = 'C:'; ProtectionStatus = 0 } } })).Findings.Text | Should -Contain "BitLocker isn't protecting the Windows drive"

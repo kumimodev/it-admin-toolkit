@@ -317,7 +317,8 @@ function Get-Result {
         $findings.Add((New-Finding -Rank 35 -Text 'Automatic updates are turned off by a policy' -Why 'Updates only install when someone starts them by hand.' -Do @('Ask your IT team whether that''s on purpose. It''s set in Group Policy (NoAutoUpdate).') -Link 'https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings' -LinkText 'Windows Update settings'))
     }
 
-    if ($windows -and $windows.Caption -match 'Windows 10') {
+    # The LTSC editions of Windows 10 have their own, longer support dates, so they're left out here.
+    if ($windows -and $windows.Caption -match 'Windows 10' -and $windows.Caption -notmatch 'LTSC') {
         $findings.Add((New-Finding -Rank 40 -Text 'This PC runs Windows 10, which stopped getting updates on 14 October 2025' -Why 'Without paid Extended Security Updates, there are no more security fixes for it.' -Do @('Run pc-info from this toolkit to see if it can run Windows 11.') -Link 'https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro' -LinkText 'Windows 10 support dates'))
     }
 

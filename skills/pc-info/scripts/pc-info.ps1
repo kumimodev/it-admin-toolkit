@@ -246,12 +246,14 @@ function Get-Result {
     }
     elseif ($boot) { $fine.Add("It restarted $(Get-Ago $boot $Now).") }
 
-    if ($windows.Caption -match 'Windows 10') {
+    # The LTSC editions of Windows 10 have their own, longer support dates, so they're left out here.
+    if ($windows.Caption -match 'Windows 10' -and $windows.Caption -notmatch 'LTSC') {
         $findings.Add((New-Finding -Rank 30 -Text 'It runs Windows 10, which Microsoft stopped supporting on 14 October 2025' -Why 'No more security fixes, unless your company pays for Extended Security Updates.' -Do @(
                     'Check whether it can run Windows 11. It needs TPM 2.0 and Secure Boot, which this page shows below.'
                     'If it can''t, plan to replace it, or check whether your company has Extended Security Updates.'
                 ) -Link "$script:Learn/en-us/lifecycle/products/windows-10-home-and-pro" -LinkText 'Windows 10 end of support'))
     }
+    elseif ($windows.Caption -match 'LTSC') { $fine.Add("It runs $($windows.Caption). LTSC editions have their own support dates, on Microsoft's lifecycle pages.") }
     elseif ($windows.Caption) { $fine.Add("It runs $($windows.Caption).") }
 
     if ($lastUpdate -and ($Now - $lastUpdate).TotalDays -ge $script:UpdateDays) {

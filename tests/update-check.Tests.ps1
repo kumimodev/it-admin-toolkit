@@ -79,6 +79,8 @@ Describe 'update-check' {
     It 'flags Windows 10' {
         $pc = New-Pc; $pc['Windows'] = New-Part ([pscustomobject]@{ Caption = 'Microsoft Windows 10 Pro'; Build = '19045'; Release = '22H2'; Ubr = 6000 })
         (Get-Answer $pc).Findings.Text | Should -Match 'Windows 10'
+        $pc['Windows'] = New-Part ([pscustomobject]@{ Caption = 'Microsoft Windows 10 Enterprise LTSC'; Build = '17763'; Release = ''; Ubr = 6000 })
+        (Get-Answer $pc).Findings.Text | Should -Not -Match 'Windows 10'
     }
     It 'says when there is no history at all, instead of guessing' {
         (Get-Answer (New-Pc -History @())).Unseen.Note | Should -Match 'no update history'

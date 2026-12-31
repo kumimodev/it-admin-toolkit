@@ -8,6 +8,7 @@ Fixes from a review of every script, 31 December 2026.
 - **device-check missed microphones on Windows in other languages.** It looked for the English word "Microphone", so on German, Dutch or Italian Windows it said no microphone was found. It now knows the usual European words too, like Mikrofon, Microfoon and Microfono.
 - **onedrive-check on a PC where nobody had signed in to OneDrive yet** said it couldn't check the accounts, and so never said the real problem. Now it says OneDrive isn't signed in to a work account. And a Desktop or Documents folder redirected to a server is no longer called "only on this PC": it's listed as kept on that network share.
 - **office-check missed Outlook data files when Documents had moved**, for example into OneDrive. It now asks Windows where Documents is.
+- **pc-info and update-check said every Windows 10 PC had lost support in October 2025.** That's wrong for the Windows 10 LTSC editions, which have their own, longer dates. They're now left out of that warning, and pc-info points to Microsoft's lifecycle pages instead.
 ## 0.8.0, December 2026
 
 Four more day-to-day scripts, for the tickets that are about the person's own setup.
