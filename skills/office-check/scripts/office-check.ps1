@@ -144,7 +144,10 @@ function Get-PcFacts {
         Policy   = Read-Part { [string] (Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Policies\Microsoft\office\16.0\common\officeupdate' -ErrorAction SilentlyContinue).updatebranch }
         AddIns   = Read-Part { Get-OutlookAddIn }
         Files    = Read-Part {
-            @(foreach ($folder in (Join-Path $env:LOCALAPPDATA 'Microsoft\Outlook'), (Join-Path $env:USERPROFILE 'Documents\Outlook Files')) {
+            # Documents may live in OneDrive or on a server, so ask Windows where it is.
+            $documents = [Environment]::GetFolderPath('MyDocuments')
+            if (-not $documents) { $documents = Join-Path $env:USERPROFILE 'Documents' }
+            @(foreach ($folder in (Join-Path $env:LOCALAPPDATA 'Microsoft\Outlook'), (Join-Path $documents 'Outlook Files')) {
                     Get-ChildItem -LiteralPath $folder -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in '.ost', '.pst' } |
                         ForEach-Object { [pscustomobject]@{ Name = $_.Name; Kind = $_.Extension.Trim('.').ToUpperInvariant(); Bytes = $_.Length; Changed = $_.LastWriteTime } }
                 })

@@ -7,6 +7,7 @@ Fixes from a review of every script, 31 December 2026.
 - **When Windows wouldn't let a script read one part, some scripts got it wrong.** printer-check stopped with an error when it couldn't list the printers, which happens when the print service has stopped. share-check did the same when it couldn't list the mapped drives or test the servers. Other scripts reported a problem that wasn't there: crash-check a hardware error or a sudden power-off, network-check a changed hosts file, printer-check a print error, and onedrive-check long paths and Outlook data files. They now list that part under "couldn't be checked" and carry on. A new test makes every PC script cope with any one part failing.
 - **device-check missed microphones on Windows in other languages.** It looked for the English word "Microphone", so on German, Dutch or Italian Windows it said no microphone was found. It now knows the usual European words too, like Mikrofon, Microfoon and Microfono.
 - **onedrive-check on a PC where nobody had signed in to OneDrive yet** said it couldn't check the accounts, and so never said the real problem. Now it says OneDrive isn't signed in to a work account. And a Desktop or Documents folder redirected to a server is no longer called "only on this PC": it's listed as kept on that network share.
+- **office-check missed Outlook data files when Documents had moved**, for example into OneDrive. It now asks Windows where Documents is.
 ## 0.8.0, December 2026
 
 Four more day-to-day scripts, for the tickets that are about the person's own setup.

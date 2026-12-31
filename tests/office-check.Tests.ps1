@@ -115,8 +115,8 @@ Describe 'office-check' {
         BeforeAll {
             $script:Rules = @{
                 AlsoAllowed = 'Get-ItemProperty', 'Get-ChildItem', 'Measure-Object'
-                AlsoTypes   = 'double'
-                AlsoMethods = 'StartsWith', 'ToUpperInvariant', 'Match', 'Contains'
+                AlsoTypes   = 'double', 'Environment'
+                AlsoMethods = 'StartsWith', 'ToUpperInvariant', 'Match', 'Contains', 'GetFolderPath'
             }
         }
         It 'uses only what is on the allowed list' { Find-WriteRisk -Code $script:Code @script:Rules | Should -BeNullOrEmpty }
