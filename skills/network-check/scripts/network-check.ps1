@@ -245,7 +245,7 @@ function Get-Result {
     $shut = @($doors | Where-Object { -not $_.Open })
     $unfound = @($doors | Where-Object { -not $_.Found })
     $proxy = $Pc.Proxy.Value
-    $hosts = @($Pc.Hosts.Value)
+    $hosts = @($Pc.Hosts.Value | Where-Object { $null -ne $_ })
 
     # ---- The facts ----
     if ($main) {

@@ -207,7 +207,7 @@ function Get-Result {
     if ($windows) { $facts.Add((New-Note 'Windows' "$($windows.Caption) $($windows.Version), build $($windows.Build)".Trim())) }
     if ($Pc.Cpu.Value) { $facts.Add((New-Note 'Processor' "$($Pc.Cpu.Value)".Trim())) }
     if ($computer.TotalPhysicalMemory) { $facts.Add((New-Note 'Memory' (Format-Gb $computer.TotalPhysicalMemory))) }
-    foreach ($disk in @($Pc.Disks.Value)) {
+    foreach ($disk in @($Pc.Disks.Value | Where-Object { $null -ne $_ })) {
         if ($disk.Size) { $facts.Add((New-Note "Drive $($disk.DeviceID)" "$(Format-Gb $disk.FreeSpace) free of $(Format-Gb $disk.Size)")) }
     }
     $boot = ConvertTo-Day $windows.LastBoot

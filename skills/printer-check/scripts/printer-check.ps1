@@ -172,10 +172,10 @@ function Get-Result {
         if (-not $Pc[$part].Ok) { $unseen.Add((New-Note $part $Pc[$part].Problem)) }
     }
     $spooler = $Pc.Spooler.Value
-    $printers = @($Pc.Printers.Value)
+    $printers = @($Pc.Printers.Value | Where-Object { $null -ne $_ })
     $real = @($printers | Where-Object { $_.Name -notmatch $script:FilePrinters })
     $default = $printers | Where-Object { $_.Default } | Select-Object -First 1
-    $jobs = @($Pc.Jobs.Value)
+    $jobs = @($Pc.Jobs.Value | Where-Object { $null -ne $_ })
     $reach = $Pc.Reach.Value
     if (-not $reach) { $reach = @{} }
 
@@ -256,7 +256,7 @@ function Get-Result {
         }
     }
 
-    $faults = @($Pc.Errors.Value)
+    $faults = @($Pc.Errors.Value | Where-Object { $null -ne $_ })
     if ($faults.Count) {
         $newest = @($faults | Sort-Object TimeCreated -Descending)[0]
         $findings.Add((New-Finding -Rank 55 -Text "$(Get-Count $faults.Count 'print error') in the last $script:EventDays days" -Why 'These come from Windows'' own print log. Repeated ones often point to a bad driver.' -Items @($faults | Group-Object Id | Sort-Object Count -Descending | ForEach-Object { New-Note "Event $($_.Name)" (Get-Count $_.Count 'time') }) -Do @(

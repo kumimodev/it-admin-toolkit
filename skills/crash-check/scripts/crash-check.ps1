@@ -232,13 +232,13 @@ function Get-Result {
 
     foreach ($part in 'Windows', 'Restarts', 'Hardware', 'AppCrash', 'AppHang', 'Dumps') { if (-not $Pc[$part].Ok) { $unseen.Add((New-Note $part $Pc[$part].Problem)) } }
 
-    $restarts = @($Pc.Restarts.Value)
+    $restarts = @($Pc.Restarts.Value | Where-Object { $null -ne $_ })
     $blue = @($restarts | Where-Object { $_.Code })
     $sudden = @($restarts | Where-Object { -not $_.Code })
-    $hardware = @($Pc.Hardware.Value)
+    $hardware = @($Pc.Hardware.Value | Where-Object { $null -ne $_ })
     $crashes = @($Pc.AppCrash.Value | Where-Object { $_.App })
     $hangs = @($Pc.AppHang.Value | Where-Object { $_.App })
-    $dumps = @($Pc.Dumps.Value)
+    $dumps = @($Pc.Dumps.Value | Where-Object { $null -ne $_ })
 
     # ---- The facts ----
     $windows = $Pc.Windows.Value

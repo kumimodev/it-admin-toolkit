@@ -191,7 +191,7 @@ function Get-Result {
     $findings = [System.Collections.Generic.List[object]]::new()
 
     if (-not $Pc.Apps.Ok) { $unseen.Add((New-Note 'Apps' $Pc.Apps.Problem)) }
-    $apps = @($Pc.Apps.Value)
+    $apps = @($Pc.Apps.Value | Where-Object { $null -ne $_ })
 
     # ---- The facts ----
     if ($Pc.Apps.Ok) {

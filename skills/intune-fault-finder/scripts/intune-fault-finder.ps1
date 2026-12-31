@@ -758,12 +758,12 @@ function Get-Diagnosis {
     if ($Pc.Windows.Value.OtherLogin) {
         $unseen.Add((New-Note 'Settings for the person' "this ran as a different account from the one signed in to Windows, so it can't see theirs. Run it once from their own window too."))
     }
-    if ($Pc.Laps.Value.Backup -eq 1 -and $Pc.LapsLog.Ok -and @($Pc.LapsLog.Value).Count -eq 0 -and -not $Pc.Admin) {
+    if ($Pc.Laps.Value.Backup -eq 1 -and $Pc.LapsLog.Ok -and @($Pc.LapsLog.Value | Where-Object { $null -ne $_ }).Count -eq 0 -and -not $Pc.Admin) {
         $unseen.Add((New-Note 'What LAPS did' 'the log looked empty, but it may need an administrator.'))
     }
 
     $pile = @{}
-    foreach ($app in @($Pc.Apps.Value)) {
+    foreach ($app in @($Pc.Apps.Value | Where-Object { $null -ne $_ })) {
         if (-not $app) { continue }
         $kind = Get-AppProblem $app
         if (-not $pile.ContainsKey($kind)) { $pile[$kind] = [System.Collections.Generic.List[object]]::new() }

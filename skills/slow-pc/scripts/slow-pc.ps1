@@ -230,7 +230,7 @@ function Get-Result {
     foreach ($part in 'Programs', 'Cpu', 'Memory', 'Disk', 'DiskType', 'Startup', 'Restart') {
         if (-not $Pc[$part].Ok) { $unseen.Add((New-Note $part $Pc[$part].Problem)) }
     }
-    $programs = @($Pc.Programs.Value)
+    $programs = @($Pc.Programs.Value | Where-Object { $null -ne $_ })
     $byMemory = @($programs | Sort-Object -Property Memory -Descending | Select-Object -First $script:TopCount)
     $byCpu = @($programs | Where-Object { $_.Cpu -ge 1 } | Sort-Object -Property Cpu -Descending | Select-Object -First $script:TopCount)
 
@@ -245,14 +245,14 @@ function Get-Result {
     }
     $disk = $Pc.Disk.Value
     if ($disk.Size) { $facts.Add((New-Note "Drive $($disk.DeviceID)" "$(Format-Gb $disk.FreeSpace) free of $(Format-Gb $disk.Size)")) }
-    $types = @($Pc.DiskType.Value)
+    $types = @($Pc.DiskType.Value | Where-Object { $null -ne $_ })
     if ($types.Count) {
         $named = @($types | ForEach-Object { switch ($_) { 3 { 'hard disk (HDD)' } 4 { 'SSD' } 5 { 'SCM' } default { 'type not reported' } } })
         $facts.Add((New-Note 'Disks' ($named -join ', ')))
     }
     $boot = ConvertTo-Day $memory.LastBoot
     if ($boot) { $facts.Add((New-Note 'Last restart' "$(Format-Day $boot), $(Get-Ago $boot $Now)")) }
-    if ($Pc.Startup.Ok) { $facts.Add((New-Note 'Startup apps' "$(@($Pc.Startup.Value).Count)")) }
+    if ($Pc.Startup.Ok) { $facts.Add((New-Note 'Startup apps' "$(@($Pc.Startup.Value | Where-Object { $null -ne $_ }).Count)")) }
     if ($byCpu.Count) { $facts.Add((New-Note 'Busiest now' ((@($byCpu | ForEach-Object { "$($_.Name) $([int] [math]::Floor($_.Cpu))%" })) -join ', '))) }
     if ($byMemory.Count) { $facts.Add((New-Note 'Most memory' ((@($byMemory | ForEach-Object { "$($_.Name) $(Format-Gb $_.Memory)" })) -join ', '))) }
 
@@ -302,7 +302,7 @@ function Get-Result {
     }
     elseif ($boot) { $fine.Add("It restarted $(Get-Ago $boot $Now).") }
 
-    $startup = @($Pc.Startup.Value)
+    $startup = @($Pc.Startup.Value | Where-Object { $null -ne $_ })
     if ($startup.Count -gt $script:StartupApps) {
         $findings.Add((New-Finding -Rank 40 -Text "$($startup.Count) apps start with Windows" -Why 'Each one slows the start and keeps running in the background. The line at 10 is a rule of thumb.' -Items @($startup | Sort-Object Name | ForEach-Object { New-Note $_.Name "starts from $($_.Location)" }) -Do @(
                     'Open Task Manager, Startup apps, and turn off the ones that don''t need to start straight away. Turning off doesn''t remove anything.'

@@ -214,7 +214,7 @@ function Get-Result {
     $findings = [System.Collections.Generic.List[object]]::new()
 
     foreach ($part in 'Devices', 'Camera', 'Microphone', 'Audio') { if (-not $Pc[$part].Ok) { $unseen.Add((New-Note $part $Pc[$part].Problem)) } }
-    $devices = @($Pc.Devices.Value)
+    $devices = @($Pc.Devices.Value | Where-Object { $null -ne $_ })
     $cameras = @($devices | Where-Object { $_.Class -eq 'Camera' -or ($_.Class -eq 'Image' -and $_.Name -match 'cam') })
     $endpoints = @($devices | Where-Object Class -EQ 'AudioEndpoint')
     $mics = @($endpoints | Where-Object { $_.Name -match 'microphone|\bmic\b|line in|headset' -and $_.Name -notmatch 'earphone|headphone|speaker' })

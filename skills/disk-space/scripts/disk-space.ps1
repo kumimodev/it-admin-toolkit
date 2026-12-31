@@ -224,7 +224,7 @@ function Get-Result {
     # Small ones go under "looks fine", so the list up top stays short.
     foreach ($place in $labels.Keys) { if ($Pc.Places[$place].Ok -and $size[$place] -lt $worth -and $place -notin 'Hibernation', 'PageFile') { $fine.Add("$($labels[$place]): $(Format-Gb $size[$place]), too little to bother with.") } }
     if ($size.PageFile -gt 0) { $fine.Add("$($labels.PageFile): $(Format-Gb $size.PageFile). Windows needs it, so leave it alone.") }
-    $profiles = @($Pc.Profiles.Value)
+    $profiles = @($Pc.Profiles.Value | Where-Object { $null -ne $_ })
     if ($profiles.Count) { $facts.Add((New-Note 'User profiles' "$($profiles.Count), $(Format-Gb (($profiles | Measure-Object -Property Bytes -Sum).Sum)) in all")) }
 
     # ---- Names, for the page only ----

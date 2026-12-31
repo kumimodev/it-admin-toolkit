@@ -213,11 +213,11 @@ function Get-Result {
 
     foreach ($part in 'Drives', 'Servers', 'Access', 'Saved') { if (-not $Pc[$part].Ok) { $unseen.Add((New-Note $part $Pc[$part].Problem)) } }
 
-    $drives = @($Pc.Drives.Value)
+    $drives = @($Pc.Drives.Value | Where-Object { $null -ne $_ })
     $servers = @{}
-    foreach ($server in @($Pc.Servers.Value)) { $servers[$server.Server] = $server }
+    foreach ($server in @($Pc.Servers.Value | Where-Object { $null -ne $_ })) { $servers[$server.Server] = $server }
     $access = if ($Pc.Access.Value) { $Pc.Access.Value } else { @{} }
-    $saved = @($Pc.Saved.Value)
+    $saved = @($Pc.Saved.Value | Where-Object { $null -ne $_ })
 
     # ---- The facts ----
     foreach ($drive in $drives) {

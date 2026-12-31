@@ -231,10 +231,10 @@ function Get-Result {
     foreach ($part in 'Office', 'Policy', 'AddIns', 'Files', 'LimitMb', 'Accounts') { if (-not $Pc[$part].Ok) { $unseen.Add((New-Note $part $Pc[$part].Problem)) } }
 
     $office = $Pc.Office.Value
-    $addIns = @($Pc.AddIns.Value)
-    $files = @($Pc.Files.Value)
+    $addIns = @($Pc.AddIns.Value | Where-Object { $null -ne $_ })
+    $files = @($Pc.Files.Value | Where-Object { $null -ne $_ })
     $limitMb = if ($Pc.LimitMb.Ok -and $Pc.LimitMb.Value) { [double] $Pc.LimitMb.Value } else { [double] $script:DefaultLimitMb }
-    $accounts = @($Pc.Accounts.Value)
+    $accounts = @($Pc.Accounts.Value | Where-Object { $null -ne $_ })
 
     # ---- The facts ----
     $product = ''

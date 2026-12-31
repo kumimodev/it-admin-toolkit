@@ -206,9 +206,9 @@ function Get-Result {
 
     foreach ($part in 'App', 'Accounts', 'Folders', 'Scans', 'Disk') { if (-not $Pc[$part].Ok) { $unseen.Add((New-Note $part $Pc[$part].Problem)) } }
     $app = $Pc.App.Value
-    $accounts = @($Pc.Accounts.Value)
+    $accounts = @($Pc.Accounts.Value | Where-Object { $null -ne $_ })
     $work = @($accounts | Where-Object Kind -EQ 'work')
-    $scans = @($Pc.Scans.Value)
+    $scans = @($Pc.Scans.Value | Where-Object { $null -ne $_ })
     $roots = @($accounts | ForEach-Object Folder)
 
     # ---- The facts ----
