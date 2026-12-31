@@ -258,7 +258,6 @@ function Get-Result {
 
     $faults = @($Pc.Errors.Value | Where-Object { $null -ne $_ })
     if ($faults.Count) {
-        $newest = @($faults | Sort-Object TimeCreated -Descending)[0]
         $findings.Add((New-Finding -Rank 55 -Text "$(Get-Count $faults.Count 'print error') in the last $script:EventDays days" -Why 'These come from Windows'' own print log. Repeated ones often point to a bad driver.' -Items @($faults | Group-Object Id | Sort-Object Count -Descending | ForEach-Object { New-Note "Event $($_.Name)" (Get-Count $_.Count 'time') }) -Do @(
                     'Open Event Viewer, Applications and Services Logs, Microsoft, Windows, PrintService, Admin, to read them.'
                     'Search for the event number with the printer''s make. A driver update from the maker often fixes repeated ones.'

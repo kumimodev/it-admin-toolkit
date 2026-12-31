@@ -290,7 +290,6 @@ function Get-Result {
         $findings.Add((New-Finding -Rank 15 -Text 'The connection has no router, so it can''t reach the internet' -Why 'Without a router (the default gateway), the PC only sees its own little network.' -Do @('If the address was set by hand, check the gateway in the adapter''s settings. Otherwise try ipconfig /renew.')))
     }
 
-    $internet = $doors | Where-Object { $_.Host -eq 'www.msftconnecttest.com' } | Select-Object -First 1
     $router = $Pc.Router.Value
     if ($router -and $router.Answered -eq 0 -and $shut.Count -eq $doors.Count -and $doors.Count) {
         $findings.Add((New-Finding -Rank 18 -Text "The router, $($main.Gateway), doesn't answer" -Why 'The PC has an address, but can''t talk to the router, so nothing gets out.' -Do @(

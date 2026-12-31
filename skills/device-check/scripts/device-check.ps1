@@ -56,6 +56,9 @@ param(
 )
 
 $script:Learn = 'https://learn.microsoft.com'
+# How Windows names microphones and headsets, in English and the main European languages, like Mikrofon, Microfoon and Microfono.
+$script:MicWords = 'micr.(phone|fone?|foon|fono)|mikrofon|\bmic\b|line in|headset'
+$script:NotMicWords = 'earphone|headphone|speaker|kopfh|lautsprecher|haut-parleur|altavoz|luidspreker|altoparlant'
 $script:Title = 'Camera, microphone and headset'
 $script:Names = 'the devices and apps on this PC'
 $script:Codes = 'https://learn.microsoft.com/en-us/windows-hardware/drivers/install/device-manager-error-messages'
@@ -217,7 +220,8 @@ function Get-Result {
     $devices = @($Pc.Devices.Value | Where-Object { $null -ne $_ })
     $cameras = @($devices | Where-Object { $_.Class -eq 'Camera' -or ($_.Class -eq 'Image' -and $_.Name -match 'cam') })
     $endpoints = @($devices | Where-Object Class -EQ 'AudioEndpoint')
-    $mics = @($endpoints | Where-Object { $_.Name -match 'microphone|\bmic\b|line in|headset' -and $_.Name -notmatch 'earphone|headphone|speaker' })
+    # Windows names these in its own language, so the usual European words for a microphone count too.
+    $mics = @($endpoints | Where-Object { $_.Name -match $script:MicWords -and $_.Name -notmatch $script:NotMicWords })
     $speakers = @($endpoints | Where-Object { $mics -notcontains $_ })
 
     # ---- The facts ----

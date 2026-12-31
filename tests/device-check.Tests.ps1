@@ -31,6 +31,18 @@ Describe 'device-check' {
         ($result.Facts | Where-Object Name -EQ 'Microphones').Note | Should -Be 'Headset Microphone (Jabra)'
         ($result.Facts | Where-Object Name -EQ 'Speakers and headphones').Note | Should -Be 'Headphones (Jabra), Headset Earphone (Poly)'
     }
+    It 'finds microphones on Windows in other languages' -ForEach @(
+        @{ Mic = 'Mikrofon (Realtek(R) Audio)'; Speaker = 'Lautsprecher (Realtek(R) Audio)' }
+        @{ Mic = 'Microfoon (Realtek(R) Audio)'; Speaker = 'Luidsprekers (Realtek(R) Audio)' }
+        @{ Mic = 'Microfono (Realtek(R) Audio)'; Speaker = 'Altoparlanti (Realtek(R) Audio)' }
+        @{ Mic = 'Microphone (Realtek(R) Audio)'; Speaker = 'Haut-parleurs (Realtek(R) Audio)' }
+        @{ Mic = 'Mikrofoni (Realtek(R) Audio)'; Speaker = 'Kaiuttimet (Realtek(R) Audio)' }
+    ) {
+        $result = Get-Answer (New-Pc -Devices @((New-Device 'Integrated Camera' 'Camera'), (New-Device $Mic 'AudioEndpoint'), (New-Device $Speaker 'AudioEndpoint')))
+        ($result.Facts | Where-Object Name -EQ 'Microphones').Note | Should -Be $Mic
+        ($result.Facts | Where-Object Name -EQ 'Speakers and headphones').Note | Should -Be $Speaker
+        @($result.Findings | ForEach-Object Text) | Should -Not -Contain 'No microphone found'
+    }
     It 'puts a company policy above the switches in Settings' {
         $result = Get-Answer (New-Pc -Camera (New-Access @{ Policy = 2; Apps = 'Deny' }))
         $result.Findings[0].Text | Should -Be 'Your organisation''s policy turns the camera off for apps'
