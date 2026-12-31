@@ -39,6 +39,11 @@ Describe 'printer-check' {
         $result.Findings[0].Do[0] | Should -BeLike 'Open Services*'
         (Get-Answer (New-Pc @{ Spooler = (New-Part ([pscustomobject]@{ Status = 'Stopped'; StartType = 'Disabled' })) })).Findings[0].Do[0] | Should -BeLike '*Ask your IT team*'
     }
+    It 'does not call the printer list empty while the spooler is stopped' {
+        $result = Get-Answer (New-Pc @{ Spooler = (New-Part ([pscustomobject]@{ Status = 'Stopped'; StartType = 'Automatic' })); Printers = (New-Part @()); Reach = (New-Part @{}) })
+        $result.Findings.Text | Should -Not -Contain 'No real printer is installed, only ones that save a file'
+        $result.Unseen.Name | Should -Contain 'Printers'
+    }
     It 'says when only file printers are installed' {
         (Get-Answer (New-Pc @{ Printers = (New-Part @(New-Printer 'Microsoft Print to PDF' -Default $true)) })).Findings[0].Text | Should -Be 'No real printer is installed, only ones that save a file'
     }

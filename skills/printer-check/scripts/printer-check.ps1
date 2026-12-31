@@ -209,7 +209,12 @@ function Get-Result {
     }
     elseif ($spooler) { $fine.Add('The print spooler is running.') }
 
-    if ($Pc.Printers.Ok -and -not $real.Count) {
+    # With the spooler stopped, Windows can't list its printers, so an empty list proves nothing.
+    $spoolerDown = $spooler -and "$($spooler.Status)" -ne 'Running'
+    if ($Pc.Printers.Ok -and -not $real.Count -and $spoolerDown) {
+        $unseen.Add((New-Note 'Printers' 'Windows can''t list its printers while the print spooler is stopped. Start it, then run this again.'))
+    }
+    elseif ($Pc.Printers.Ok -and -not $real.Count) {
         $findings.Add((New-Finding -Rank 15 -Text 'No real printer is installed, only ones that save a file' -Why 'There''s nothing to print to.' -Do @('Open Settings, Bluetooth and devices, Printers and scanners, and add the printer. In an office, ask which one to add.')))
     }
     elseif ($default -and $default.Name -match $script:FilePrinters -and $real.Count) {
