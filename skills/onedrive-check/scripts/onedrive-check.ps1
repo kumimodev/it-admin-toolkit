@@ -117,6 +117,8 @@ function Get-PcFacts {
     if ($env:OS -ne 'Windows_NT') { throw 'This has to run on the Windows PC where OneDrive isn''t syncing. To see what it does, add -Demo.' }
 
     $accounts = Read-Part {
+        # Until someone signs in for the first time, the Accounts key isn't there. That means no accounts, not a failed read.
+        if (-not (Test-Path -LiteralPath 'HKCU:\Software\Microsoft\OneDrive\Accounts')) { return @() }
         @(Get-ChildItem -Path 'HKCU:\Software\Microsoft\OneDrive\Accounts' -ErrorAction Stop | ForEach-Object {
                 $values = Get-ItemProperty -Path $_.PSPath
                 if ($values.UserFolder) {
@@ -257,11 +259,14 @@ function Get-Result {
     }
 
     if ($Pc.Folders.Ok -and $work.Count) {
-        $outside = @('Desktop', 'Documents', 'Pictures' | Where-Object { -not (Test-Inside $Pc.Folders.Value[$_] $roots) })
+        # A folder redirected to a server (\\server\share) is kept there, not only on this PC.
+        $onServer = @('Desktop', 'Documents', 'Pictures' | Where-Object { "$($Pc.Folders.Value[$_])".StartsWith('\\') })
+        foreach ($name in $onServer) { $fine.Add("$name is kept on a network share, $($Pc.Folders.Value[$name]), not only on this PC.") }
+        $outside = @('Desktop', 'Documents', 'Pictures' | Where-Object { $onServer -notcontains $_ -and -not (Test-Inside $Pc.Folders.Value[$_] $roots) })
         if ($outside.Count) {
             $findings.Add((New-Finding -Rank 40 -Text "Not backed up by OneDrive: $($outside -join ', ')" -Why 'Files there stay only on this PC. If it breaks or is lost, they go with it.' -Do @('In OneDrive settings, open the Backup tab, select Manage backup and turn these folders on. Your company may want them on for everyone.') -Link 'https://learn.microsoft.com/en-us/sharepoint/redirect-known-folders' -LinkText 'Known Folder Move'))
         }
-        else { $fine.Add('Desktop, Documents and Pictures are backed up by OneDrive.') }
+        elseif (-not $onServer.Count) { $fine.Add('Desktop, Documents and Pictures are backed up by OneDrive.') }
     }
     if ($Pc.App.Ok -and $app.Running) { $fine.Add('OneDrive is running.') }
 

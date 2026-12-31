@@ -33,6 +33,18 @@ Describe 'onedrive-check' {
     It 'says when OneDrive is not running' {
         (Get-Answer (New-Pc -App @{ Installed = $true; Version = '25.1'; Running = $false })).Findings[0].Text | Should -Be 'OneDrive isn''t running'
     }
+    It 'says when nobody has signed in to OneDrive yet' {
+        $pc = New-Pc -Accounts @(); $pc['Accounts'] = @{ Ok = $true; Value = $null; Problem = $null }
+        $result = Get-Answer $pc
+        $result.Findings[0].Text | Should -Be 'OneDrive isn''t signed in to a work account'
+        $result.Unseen | Should -BeNullOrEmpty
+    }
+    It 'does not call a folder kept on a server unprotected' {
+        $result = Get-Answer (New-Pc -Folders @{ Desktop = '\\fs01\home$\jonas\Desktop'; Documents = "$script:Root\Documents"; Pictures = "$script:Root\Pictures" })
+        $result.Findings | Should -BeNullOrEmpty
+        $result.Fine | Should -Contain 'Desktop is kept on a network share, \\fs01\home$\jonas\Desktop, not only on this PC.'
+        $result.Fine | Should -Not -Contain 'Desktop, Documents and Pictures are backed up by OneDrive.'
+    }
     It 'says when only a personal account is signed in' {
         $result = Get-Answer (New-Pc -Accounts @([pscustomobject]@{ Kind = 'personal'; Email = ''; Folder = '%USERPROFILE%\OneDrive' }))
         $result.Findings[0].Text | Should -Be 'OneDrive isn''t signed in to a work account'
