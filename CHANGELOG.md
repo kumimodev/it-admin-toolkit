@@ -1,6 +1,6 @@
 # Change log
 
-## Not released yet
+## 0.8.1, December 2026
 
 Fixes from a review of every script, 31 December 2026.
 
